@@ -1,0 +1,17 @@
+name: Keep Supabase Alive
+
+on:
+  schedule:
+    # 08:00 sáng giờ Việt Nam (01:00 UTC) vào Thứ 2 và Thứ 5 hàng tuần
+    - cron: '0 1 * * 1,4'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping /api/health to keep Supabase active
+        run: |
+          RESP=$(curl --fail --silent --show-error --max-time 25 "https://quydinh-citiship.pages.dev/api/health")
+          echo "Response: $RESP"
+          echo "$RESP" | grep -q '"ok":true'

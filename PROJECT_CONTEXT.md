@@ -34,6 +34,8 @@ HTML + CSS + JavaScript thuần. Chạy bằng cách mở `index.html` hoặc ho
 | `functions/api/shipper/sync.js` | `POST /api/shipper/sync` — đồng bộ/tạo shipper và khóa vai trò phía máy chủ |
 | `functions/api/shipper/confirm.js` | `POST /api/shipper/confirm` — lưu xác nhận từng mục nội quy (1–8) |
 | `functions/api/shipper/exam.js` | `POST /api/shipper/exam` — lưu kết quả bài test |
+| `functions/api/health.js` | `GET /api/health` — truy vấn nhẹ giữ Supabase không bị tự pause (không lộ dữ liệu) |
+| `.github/workflows/keep-supabase-alive.yml` | Lịch GitHub Actions tự gọi `/api/health` Thứ 2 & Thứ 5 hàng tuần |
 | `supabase_rls_hardening.sql` | SQL bật RLS, xóa policy cũ và thu hồi quyền `anon`/`authenticated` trên `shipper_confirmations` |
 | `supabase_add_van_hoa_hop_tac.sql` | SQL thêm cột boolean `van_hoa_hop_tac` vào bảng `shipper_confirmations` |
 | `PROJECT_CONTEXT.md` | File này |
@@ -233,3 +235,6 @@ Chỉ còn 2 mục chưa có nội dung thật: `lenh-telegram`, `ho-tro`.
   + **Cache-busting & Open Graph (`index.html`):** Thêm `?v=20261228` cho `style.css`, `content.js`, `app.js` và thẻ `meta description` + Open Graph để chia sẻ link qua Zalo/Telegram đẹp hơn.
   + **Mobile & Dark Mode (`style.css`, `app.js`):** Cho thẻ thứ 9 giãn đều 2 cột trên mobile (`max-width: 639px`), tăng độ tương phản nhãn vai trò trên topbar ở Dark Mode và bổ sung `escapeHtml` cho tên/SĐT trong phòng thi.
 - 2026-12-28: Sửa lỗi lệch nền đen + thẻ trắng khi đổi từ Dark Mode sang Light Mode trên điện thoại (`app.js`, `index.html`): đồng bộ class `dark-mode` trên cả `document.documentElement` và `document.body` trong `initTheme()` và `toggleTheme()`, đồng thời nâng cache-busting lên `?v=20261228-2`.
+- 2026-12-28: Thêm cơ chế miễn phí giữ Supabase luôn bật:
+  + **`functions/api/health.js` (`GET /api/health`):** Truy vấn nhẹ bảng `shipper_confirmations` (`select=phone&limit=1`), chỉ trả `{ ok, db, ts }` không lộ bất kỳ dữ liệu shipper nào.
+  + **`.github/workflows/keep-supabase-alive.yml`:** GitHub Actions tự động ping `/api/health` lúc 08:00 sáng (giờ VN) mỗi Thứ 2 & Thứ 5 hàng tuần (có hỗ trợ chạy thủ công `workflow_dispatch`).
