@@ -1,6 +1,7 @@
 import { jsonResponse } from '../../_lib/auth.js';
 import {
   ALLOWED_SHIPPER_ROLES,
+  TOTAL_PAGES,
   sanitizeName,
   sanitizePhone,
   supabaseFetch,
@@ -68,7 +69,7 @@ export async function onRequestPost({ request, env }) {
         phone,
         name,
         role: effectiveRole,
-        progress: '8/8',
+        progress: `${TOTAL_PAGES}/${TOTAL_PAGES}`,
         status: statusText,
         exam_score: examScore,
         exam_status: examStatus,

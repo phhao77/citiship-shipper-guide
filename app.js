@@ -77,8 +77,21 @@ const PAGE_COL_MAP = {
   'huong-dan-app': 'huong_dan_app',
   'tai-khoan': 'tai_khoan',
   'lenh-telegram': 'lenh_telegram',
-  'ho-tro': 'ho_tro'
+  'ho-tro': 'ho_tro',
+  'van-hoa-hop-tac': 'van_hoa_hop_tac'
 };
+
+const TOTAL_PAGES = Object.keys(PAGE_COL_MAP).length;
+
+function countConfirmedPages(map) {
+  if (!map || typeof map !== 'object') return 0;
+  return Object.keys(PAGE_COL_MAP).filter(pId => Boolean(map[pId])).length;
+}
+
+function countItemConfirmed(item) {
+  if (!item || typeof item !== 'object') return 0;
+  return Object.values(PAGE_COL_MAP).filter(col => Boolean(item[col])).length;
+}
 
 const app = document.getElementById('app');
 const loginModal = document.getElementById('login-modal');
@@ -294,7 +307,7 @@ async function confirmPage(pageId) {
   confirmed[pageId] = true;
   setLocalConfirmed(confirmed);
 
-  const count = Object.keys(confirmed).length;
+  const count = countConfirmedPages(confirmed);
 
   // 2. Đồng bộ qua API máy chủ
   try {
@@ -312,8 +325,8 @@ async function confirmPage(pageId) {
     console.warn('Không thể gửi xác nhận lên máy chủ:', err);
   }
 
-  if (user.role === 'shipper_moi' && count === 8) {
-    alert(`🎉 Chúc mừng bạn đã hoàn thành training 8/8 mục nội quy!\nHệ thống sẽ mở khóa và chuyển bạn đến Làm bài test kiến thức (${EXAM_QUESTIONS.length} câu).`);
+  if (user.role === 'shipper_moi' && count === TOTAL_PAGES) {
+    alert(`🎉 Chúc mừng bạn đã hoàn thành training ${TOTAL_PAGES}/${TOTAL_PAGES} mục nội quy!\nHệ thống sẽ mở khóa và chuyển bạn đến Làm bài test kiến thức (${EXAM_QUESTIONS.length} câu).`);
     location.hash = '#/exam';
   } else {
     alert('Đã ghi nhận bạn hiểu rõ quy định này! Cảm ơn bạn.');
@@ -398,8 +411,8 @@ async function renderAdmin() {
         <div class="filter-select-wrap">
           <select id="admin-status-filter" onchange="filterAdminTable()">
             <option value="all">Tất cả đối tác</option>
-            <option value="done">Đã đọc đủ 8/8</option>
-            <option value="reading">Đang đọc dở (< 8/8)</option>
+            <option value="done">Đã đọc đủ ${TOTAL_PAGES}/${TOTAL_PAGES}</option>
+            <option value="reading">Đang đọc dở (&lt; ${TOTAL_PAGES}/${TOTAL_PAGES})</option>
             <option value="moi">🔰 Shipper Mới</option>
             <option value="cu">🚚 Shipper Đang chạy</option>
             <option value="exam_pass">🏆 Đã Đậu Bài Test</option>
@@ -486,7 +499,7 @@ function renderAdminStats(list) {
   if (!statsContainer) return;
 
   const total = list.length;
-  const completed = list.filter(item => item.progress === '8/8' || (item.status && item.status.includes('HOÀN THÀNH'))).length;
+  const completed = list.filter(item => countItemConfirmed(item) === TOTAL_PAGES).length;
   const shipperMoiCount = list.filter(item => item.role === 'shipper_moi').length;
   const examPassedCount = list.filter(item => item.exam_status === 'passed' || (item.exam_score >= 19)).length;
 
@@ -503,7 +516,7 @@ function renderAdminStats(list) {
         <div class="stat-icon-wrap stat-green">✅</div>
         <div class="stat-content">
           <div class="stat-num">${completed}</div>
-          <div class="stat-lbl">Đã đọc đủ (8/8)</div>
+          <div class="stat-lbl">Đã đọc đủ (${TOTAL_PAGES}/${TOTAL_PAGES})</div>
         </div>
       </div>
       <div class="stat-card">
@@ -565,10 +578,11 @@ function renderAdminTable(list) {
   }
 
   const rows = list.map((item, idx) => {
-    const isCompleted = item.progress === '8/8' || (item.status && item.status.includes('HOÀN THÀNH'));
+    const countDone = countItemConfirmed(item);
+    const isCompleted = countDone === TOTAL_PAGES;
     const statusBadge = isCompleted 
       ? `<span class="badge-done"><span class="badge-dot"></span>Hoàn thành</span>` 
-      : `<span class="badge-reading"><span class="badge-dot"></span>${escapeHtml(item.status || item.progress || 'Đang đọc')}</span>`;
+      : `<span class="badge-reading"><span class="badge-dot"></span>${escapeHtml(item.status || `${countDone}/${TOTAL_PAGES}`)}</span>`;
 
     const d = item.updated_at ? new Date(item.updated_at) : null;
     const timeStr = d ? `${d.getHours().toString().padStart(2, '0')}:${d.getMinutes().toString().padStart(2, '0')} · ${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}` : '-';
@@ -577,15 +591,7 @@ function renderAdminTable(list) {
       ? `<span class="chk-cell chk-on" title="Đã xác nhận">✓</span>` 
       : `<span class="chk-cell chk-off" title="Chưa đọc">-</span>`;
 
-    let countDone = 0;
-    if (item.progress && item.progress.includes('/')) {
-      countDone = parseInt(item.progress.split('/')[0], 10) || 0;
-    } else {
-      for (const col of Object.values(PAGE_COL_MAP)) {
-        if (item[col]) countDone++;
-      }
-    }
-    const percentDone = Math.round((countDone / 8) * 100);
+    const percentDone = Math.round((countDone / TOTAL_PAGES) * 100);
 
     // Huy hiệu Vai trò
     const isMoi = item.role === 'shipper_moi';
@@ -624,10 +630,11 @@ function renderAdminTable(list) {
         <td class="col-tick">${tick(item.tai_khoan)}</td>
         <td class="col-tick">${tick(item.lenh_telegram)}</td>
         <td class="col-tick">${tick(item.ho_tro)}</td>
+        <td class="col-tick">${tick(item.van_hoa_hop_tac)}</td>
         <td class="col-progress">
-          <div class="mini-progress-wrap" title="${countDone}/8 mục">
-            <span class="mini-progress-txt">${countDone}/8</span>
-            <div class="mini-progress-bar"><div class="mini-bar-fill ${countDone === 8 ? 'fill-full' : ''}" style="width: ${percentDone}%"></div></div>
+          <div class="mini-progress-wrap" title="${countDone}/${TOTAL_PAGES} mục">
+            <span class="mini-progress-txt">${countDone}/${TOTAL_PAGES}</span>
+            <div class="mini-progress-bar"><div class="mini-bar-fill ${countDone === TOTAL_PAGES ? 'fill-full' : ''}" style="width: ${percentDone}%"></div></div>
           </div>
         </td>
         <td class="col-exam">${examBadge}</td>
@@ -653,6 +660,7 @@ function renderAdminTable(list) {
           <th class="col-tick" title="6. Tài khoản">6. TK</th>
           <th class="col-tick" title="7. Bảng lệnh">7. BL</th>
           <th class="col-tick" title="8. Hỗ trợ">8. HT</th>
+          <th class="col-tick" title="9. Văn hóa hợp tác">9. VH</th>
           <th class="col-progress">Đã đọc</th>
           <th class="col-exam">Bài test</th>
           <th class="col-status">Trạng thái</th>
@@ -672,7 +680,7 @@ function filterAdminTable() {
 
   const filtered = cachedAdminList.filter(item => {
     const matchQ = (item.name && item.name.toLowerCase().includes(q)) || (item.phone && item.phone.includes(q));
-    const isCompleted = item.progress === '8/8' || (item.status && item.status.includes('HOÀN THÀNH'));
+    const isCompleted = countItemConfirmed(item) === TOTAL_PAGES;
     const isMoi = item.role === 'shipper_moi';
     const isPassed = item.exam_status === 'passed' || item.exam_score >= 19;
 
@@ -695,7 +703,7 @@ function exportToCSV() {
   if (!cachedAdminList || cachedAdminList.length === 0) return alert('Không có dữ liệu để xuất!');
   
   let csv = '\uFEFF'; // BOM UTF-8 để Excel hiển thị đúng tiếng Việt
-  csv += 'STT,Họ và Tên,Số điện thoại,Vai trò,Chính sách,Quy định,Trung thực,Quy trình,Thao tác app,Tài khoản,Bảng lệnh,Hỗ trợ,Tiến độ đọc,Điểm bài test,Trạng thái tổng,Thời gian cập nhật\n';
+  csv += 'STT,Họ và Tên,Số điện thoại,Vai trò,Chính sách,Quy định,Trung thực,Quy trình,Thao tác app,Tài khoản,Bảng lệnh,Hỗ trợ,Văn hóa hợp tác,Tiến độ đọc,Điểm bài test,Trạng thái tổng,Thời gian cập nhật\n';
 
   cachedAdminList.forEach((item, idx) => {
     const t = (val) => val ? 'Đã hiểu' : 'Chưa';
@@ -723,7 +731,8 @@ function exportToCSV() {
       t(item.tai_khoan),
       t(item.lenh_telegram),
       t(item.ho_tro),
-      item.progress || '0/8',
+      t(item.van_hoa_hop_tac),
+      `${countItemConfirmed(item)}/${TOTAL_PAGES}`,
       csvCell(examTxt),
       csvCell(item.status || ''),
       csvCell(item.updated_at || '')
@@ -784,7 +793,7 @@ function renderHome() {
 
   document.title = SITE.title;
   const confirmed = getLocalConfirmed();
-  const confirmedCount = Object.keys(confirmed).length;
+  const confirmedCount = countConfirmedPages(confirmed);
   const isShip = isShipperRole(user.role);
 
   let progressBanner = '';
@@ -794,14 +803,14 @@ function renderHome() {
       const hasTaken = user.exam_score !== undefined && user.exam_score !== null;
 
       let examActionCard = '';
-      if (confirmedCount < 8) {
+      if (confirmedCount < TOTAL_PAGES) {
         examActionCard = `
           <div class="new-shipper-card locked">
             <div class="nsc-icon">🔒</div>
             <div class="nsc-content">
               <h4>Lộ trình training shipper mới</h4>
-              <p>Bạn cần training <b>8/8 mục</b> để làm bài test kiến thức (26 câu).</p>
-              <div class="nsc-badge">Đã hoàn thành: <b>${confirmedCount} / 8 mục</b></div>
+              <p>Bạn cần training <b>${TOTAL_PAGES}/${TOTAL_PAGES} mục</b> để làm bài test kiến thức (26 câu).</p>
+              <div class="nsc-badge">Đã hoàn thành: <b>${confirmedCount} / ${TOTAL_PAGES} mục</b></div>
             </div>
           </div>
         `;
@@ -820,12 +829,12 @@ function renderHome() {
           </div>
         `;
       } else {
-        // Đã đọc 8/8 nhưng chưa thi hoặc rớt
+        // Đã đọc đủ nhưng chưa thi hoặc rớt
         examActionCard = `
           <div class="new-shipper-card unlocked-pulse">
             <div class="nsc-icon">🎉</div>
             <div class="nsc-content">
-              <h4>Đã hoàn thành training 8/8 mục!</h4>
+              <h4>Đã hoàn thành training ${TOTAL_PAGES}/${TOTAL_PAGES} mục!</h4>
               <p>Vui lòng hoàn thành <b>Bài test kiến thức (26 câu)</b> để kiểm tra mức độ hiểu quy trình.</p>
               ${hasTaken ? `<p class="exam-prev-score">Điểm lần trước: <span class="score-fail">${user.exam_score} /  câu (Chưa đạt)</span>. Yêu cầu: Đúng ≥ 85% & 100% Quy Tắc Đỏ.</p>` : ''}
               <a href="#/exam" class="btn-start-exam">✍️ BẮT ĐẦU LÀM BÀI TEST NGAY (26 CÂU) →</a>
@@ -837,10 +846,10 @@ function renderHome() {
       progressBanner = `
         <div class="user-progress-box">
           <div class="up-text">
-            <span>Tiến độ training của <b>${user.name}</b> (Shipper Mới):</span>
-            <b>${confirmedCount} / 8 mục đã xác nhận</b>
+            <span>Tiến độ training của <b>${escapeHtml(user.name)}</b> (Shipper Mới):</span>
+            <b>${confirmedCount} / ${TOTAL_PAGES} mục đã xác nhận</b>
           </div>
-          <div class="progress"><div class="bar" style="width:${(confirmedCount / 8) * 100}%"></div></div>
+          <div class="progress"><div class="bar" style="width:${(confirmedCount / TOTAL_PAGES) * 100}%"></div></div>
         </div>
         ${examActionCard}
       `;
@@ -849,10 +858,10 @@ function renderHome() {
       progressBanner = `
         <div class="user-progress-box">
           <div class="up-text">
-            <span>Tiến độ đọc của <b>${user.name}</b>:</span>
-            <b>${confirmedCount} / 8 mục đã xác nhận</b>
+            <span>Tiến độ đọc của <b>${escapeHtml(user.name)}</b>:</span>
+            <b>${confirmedCount} / ${TOTAL_PAGES} mục đã xác nhận</b>
           </div>
-          <div class="progress"><div class="bar" style="width:${(confirmedCount / 8) * 100}%"></div></div>
+          <div class="progress"><div class="bar" style="width:${(confirmedCount / TOTAL_PAGES) * 100}%"></div></div>
         </div>
       `;
     }
@@ -928,19 +937,19 @@ function renderExam() {
 
   document.title = 'Làm bài test kiến thức - Citiship';
   const confirmed = getLocalConfirmed();
-  const confirmedCount = Object.keys(confirmed).length;
+  const confirmedCount = countConfirmedPages(confirmed);
 
-  // Nếu chưa đọc đủ 8 mục: Không cho làm bài
-  if (confirmedCount < 8) {
+  // Nếu chưa đọc đủ các mục: Không cho làm bài
+  if (confirmedCount < TOTAL_PAGES) {
     document.body.classList.remove('in-exam-mode');
     app.innerHTML = `
       <div class="exam-blocked-box">
         <div class="eb-icon">⛔</div>
         <h2>Chưa thể vào làm bài test</h2>
-        <p>Bạn cần hoàn thành training và bấm xác nhận đủ <b>8/8 mục nội quy</b> trước khi làm bài test ${EXAM_QUESTIONS.length} câu.</p>
+        <p>Bạn cần hoàn thành training và bấm xác nhận đủ <b>${TOTAL_PAGES}/${TOTAL_PAGES} mục nội quy</b> trước khi làm bài test ${EXAM_QUESTIONS.length} câu.</p>
         <div class="eb-progress">
           <span>Tiến độ training hiện tại:</span>
-          <b>${confirmedCount} / 8 mục đã hoàn thành</b>
+          <b>${confirmedCount} / ${TOTAL_PAGES} mục đã hoàn thành</b>
         </div>
         <div class="eb-actions">
           <a href="#/" class="btn-admin-primary">← Quay lại training tiếp</a>
@@ -999,7 +1008,7 @@ function renderExam() {
 
       <div class="exam-intro-card">
         <h2>📝 BÀI TEST KIẾN THỨC SHIPPER MỚI (${totalCount} CÂU)</h2>
-        <p>Đề gồm <b>${totalCount} câu hỏi tình huống thực tế</b> bám sát 8 mục quy trình hoạt động của Citiship.</p>
+        <p>Đề gồm <b>${totalCount} câu hỏi tình huống thực tế</b> bám sát ${TOTAL_PAGES} mục nội quy &amp; văn hóa hoạt động của Citiship.</p>
         <div class="exam-rules-note">
           <div class="ern-item">🚫 <b>Chế độ làm bài:</b> Không rời khỏi trang này trong lúc làm bài.</div>
           <div class="ern-item">🎯 <b>Tiêu chuẩn ĐẠT:</b> Đạt từ <b>85%</b> trở lên VÀ <b>ĐÚNG 100% các câu Quy Tắc Đỏ cốt lõi 🔴</b>.</div>

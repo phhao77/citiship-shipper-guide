@@ -1278,6 +1278,86 @@ const PAGES = [
             <p>Kênh cập nhật thông báo nội bộ, ca trống, thưởng cao điểm và lịch tăng ca.</p>
           </div>
         </div>` }
+    ] },
+  { id: 'van-hoa-hop-tac', icon: '🧭', tone: 'b', title: 'Văn hóa hợp tác', summary: 'Đồng hành minh bạch, bảo vệ tập thể',
+    steps: [
+      { title: 'Tiền chiết khấu dùng để làm gì?', html: `
+        <div class="quick-summary">💡 Có bạn từng nghĩ: "Mình tự chạy, tự đổ xăng, sao phải chia chiết khấu cho công ty?" — Hãy cùng nhìn rõ khách hàng ở đâu ra.</div>
+        <div class="rule-card do">
+          <h4>🏢 Chi phí công ty phải trả trước mỗi tháng để mang đơn về cho anh em</h4>
+          <ul>
+            <li><b>Tổng đài trực từ sáng tới tối</b> để tiếp nhận và xử lý đơn hàng liên tục.</li>
+            <li><b>Mặt bằng &amp; hệ thống app</b> duy trì hoạt động ổn định mỗi ngày.</li>
+            <li><b>Nhân sự điều phối, chăm sóc khách hàng và đối soát</b> hỗ trợ anh em trong suốt ca chạy.</li>
+            <li><b>Chi phí quảng cáo, marketing</b> — khoản lớn nhất để khách hàng biết đến và đặt đơn tại CITISHIP.</li>
+          </ul>
+          <p>Phần chiết khấu anh em đóng là để <b>cùng gánh những khoản chi phí vận hành đó</b>, giúp đôi bên đồng hành lâu dài — không phải công ty "ăn không" của anh em.</p>
+        </div>` },
+
+      { title: 'Vì sao tuyệt đối không đi đơn riêng?', html: `
+        <div class="quick-summary">🚫 Lấy khách công ty bỏ tiền tìm về để chạy riêng là gian lận — và là tự phá chính cái "chén cơm" chung của cả tập thể.</div>
+        <div class="rule-grid">
+          <div class="rule-card dont">
+            <h4>❌ Hệ quả với cả tập thể</h4>
+            <ul>
+              <li>Nhận đơn công ty một lần, rồi xin số khách, hẹn lần sau gọi riêng cho rẻ thực chất là <b>lấy khách công ty bỏ tiền quảng cáo tìm về làm của riêng</b>.</li>
+              <li>Khách bị kéo đi càng nhiều thì đơn về hệ thống càng ít — người chịu thiệt cuối cùng là <b>toàn bộ anh em đang chạy đàng hoàng</b>.</li>
+              <li>Công ty đã có đầy đủ bằng chứng và đã xử lý <b>đóng tài khoản vĩnh viễn</b> với các trường hợp vi phạm nghiêm trọng.</li>
+            </ul>
+          </div>
+          <div class="rule-card do">
+            <h4>✔️ Cách làm đúng chuẩn</h4>
+            <p>Nếu khách quen hoặc chủ shop liên hệ nhờ chạy đơn, hãy <b>báo Tổng đài tạo đơn trên hệ thống và bắn lại cho chính mình chạy</b>.</p>
+            <p>Vừa giữ uy tín với công ty và anh em, vừa được hệ thống ghi nhận doanh thu và bảo vệ quyền lợi đầy đủ.</p>
+          </div>
+        </div>` },
+
+      { title: '3 rủi ro tài xế tự gánh khi đi đơn riêng', html: `
+        <div class="quick-summary">⚠️ Đơn ngoài hệ thống không có lịch sử, không có tổng đài — xảy ra sự cố, tài xế phải tự chịu 100%.</div>
+        <div class="rule-card warn">
+          <h4>🚨 Khi tự ý đi đơn riêng, anh em phải đối mặt với 3 rủi ro lớn:</h4>
+          <ol>
+            <li><b>Không có tổng đài xác nhận, không có lịch sử đơn:</b> Gặp khách <b>bom hàng, không trả tiền hoặc chuyển khoản thiếu</b> thì anh em tự chịu, không ai đứng ra giải quyết.</li>
+            <li><b>Cảnh báo kẻ gian giả làm khách hàng:</b> Có nguy cơ đối tượng lừa đảo mồi chào tài xế đi đơn riêng giá cao, nhờ ứng tiền mua hàng rồi biến mất.</li>
+            <li><b>Không có căn cứ để công ty bảo vệ:</b> Nếu xảy ra va chạm, mất hàng hay tranh chấp với khách, công ty <b>không có căn cứ hỗ trợ</b> vì đơn đó không hề tồn tại trên hệ thống.</li>
+          </ol>
+        </div>` },
+
+      { title: '4 nguyên tắc cốt lõi của Văn hóa hợp tác', html: `
+        <div class="quick-summary">🤝 Giữ đúng 4 nguyên tắc này để môi trường làm việc minh bạch, công bằng cho mọi anh em tài xế.</div>
+        <div class="rule-grid">
+          <div class="rule-card do">
+            <h4>1. Mọi đơn hàng phải đi qua hệ thống</h4>
+            <p>Không nhận đơn ngoài, không xin khách để chạy riêng, không "kẹp" đơn riêng khi đang chạy cho công ty.</p>
+          </div>
+          <div class="rule-card do">
+            <h4>2. Thu đúng giá trên đơn</h4>
+            <p>Không kê thêm tiền ship, không ăn chênh lệch tiền hàng của khách dưới bất kỳ hình thức nào.</p>
+          </div>
+          <div class="rule-card do">
+            <h4>3. Không tự ý back đơn hay lựa đơn</h4>
+            <p>Không tự ý từ chối đơn, back đơn hoặc kén đơn khi không có lý do chính đáng.</p>
+          </div>
+          <div class="rule-card warn">
+            <h4>4. Góp ý thẳng thắn, xây dựng tập thể</h4>
+            <p>Có bất bình hay vướng mắc gì hãy <b>nói thẳng với quản lý</b> — công ty luôn sẵn sàng lắng nghe. Nghiêm cấm lập nhóm riêng để nói xấu, xúc phạm, kích động hay lôi kéo anh em làm sai.</p>
+          </div>
+        </div>` },
+
+      { title: 'Chế tài xử lý & Lời nhắn từ Ban quản lý', html: `
+        <div class="quick-summary">📢 "Công ty có đông khách thì anh em mới có nhiều đơn." — Ban quản lý CITISHIP</div>
+        <div class="rule-card dont">
+          <h4>❌ Chế tài xử lý vi phạm</h4>
+          <p>Các hành vi <b>chạy đơn riêng, kê giá đơn, ăn chênh lệch tiền hàng, tự ý từ chối đơn</b> và <b>lập nhóm riêng để nói xấu, kích động anh em chống lại công ty</b> sẽ bị xử lý nghiêm tùy mức độ:</p>
+          <p><span class="rule-tag orange">Khóa tài khoản có thời hạn</span> đến <span class="rule-tag red">Đóng tài khoản vĩnh viễn</span></p>
+          <p>Kèm <b>trách nhiệm bồi hoàn</b> nếu gây thiệt hại cho khách hàng hoặc công ty.</p>
+        </div>
+        <div class="rule-card do">
+          <h4>💙 Lời nhắn từ Ban quản lý CITISHIP</h4>
+          <p>Công ty luôn trân trọng những anh em làm ăn đàng hoàng, trách nhiệm và tử tế. Mong mọi người cùng giữ uy tín cho chính mình và cho cả tập thể.</p>
+          <p><b>Công ty có đông khách thì anh em mới có nhiều đơn!</b></p>
+          <p style="margin-top: 8px;"><i>— Ban quản lý CITISHIP</i></p>
+        </div>` }
     ] }
 ];
 

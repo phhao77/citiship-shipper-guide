@@ -439,14 +439,14 @@ h1 {
   font-size: 0.92rem;
 }
 
-/* Trang chủ: Lưới thẻ 8 mục */
+/* Trang chủ: Lưới thẻ 9 mục (3x3 trên máy tính, 2 cột trên điện thoại) */
 .grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 14px;
 }
 @media (min-width: 640px) {
-  .grid { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
 }
 .card {
   display: flex;

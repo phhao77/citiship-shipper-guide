@@ -7,7 +7,10 @@ export const PAGE_COL_MAP = {
   'tai-khoan': 'tai_khoan',
   'lenh-telegram': 'lenh_telegram',
   'ho-tro': 'ho_tro',
+  'van-hoa-hop-tac': 'van_hoa_hop_tac',
 };
+
+export const TOTAL_PAGES = Object.keys(PAGE_COL_MAP).length;
 
 export const ALLOWED_SHIPPER_ROLES = new Set(['shipper_cu', 'shipper_moi', 'shipper']);
 

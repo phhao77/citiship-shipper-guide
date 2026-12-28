@@ -2,6 +2,7 @@ import { jsonResponse } from '../../_lib/auth.js';
 import {
   ALLOWED_SHIPPER_ROLES,
   PAGE_COL_MAP,
+  TOTAL_PAGES,
   sanitizeName,
   sanitizePhone,
   supabaseFetch,
@@ -54,15 +55,15 @@ export async function onRequestPost({ request, env }) {
     flags[PAGE_COL_MAP[pageId]] = true;
 
     const count = Object.values(flags).filter(Boolean).length;
-    const progressText = `${count}/8`;
-    let statusText = `Đang đọc (${count}/8)`;
+    const progressText = `${count}/${TOTAL_PAGES}`;
+    let statusText = `Đang đọc (${count}/${TOTAL_PAGES})`;
 
-    if (count === 8) {
+    if (count === TOTAL_PAGES) {
       if (effectiveRole === 'shipper_moi') {
         if (existing?.exam_status === 'passed') {
           statusText = existing.status || `ĐẬU TEST (${existing.exam_score ?? 0}/26)`;
         } else {
-          statusText = 'Đã training 8/8 (Chờ test)';
+          statusText = `Đã training ${TOTAL_PAGES}/${TOTAL_PAGES} (Chờ test)`;
         }
       } else {
         statusText = 'HOÀN THÀNH ✅';

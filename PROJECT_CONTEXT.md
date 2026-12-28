@@ -35,6 +35,7 @@ HTML + CSS + JavaScript thuần. Chạy bằng cách mở `index.html` hoặc ho
 | `functions/api/shipper/confirm.js` | `POST /api/shipper/confirm` — lưu xác nhận từng mục nội quy (1–8) |
 | `functions/api/shipper/exam.js` | `POST /api/shipper/exam` — lưu kết quả bài test |
 | `supabase_rls_hardening.sql` | SQL bật RLS, xóa policy cũ và thu hồi quyền `anon`/`authenticated` trên `shipper_confirmations` |
+| `supabase_add_van_hoa_hop_tac.sql` | SQL thêm cột boolean `van_hoa_hop_tac` vào bảng `shipper_confirmations` |
 | `PROJECT_CONTEXT.md` | File này |
 | `AGENTS.md` | Nhắc AI đọc context |
 
@@ -56,11 +57,11 @@ Thêm object vào `PAGES` trong `content.js`:
 Không cần sửa file khác.
 
 ## Các mục hiện có (id)
-chinh-sach, quy-dinh, trung-thuc, quy-trinh, huong-dan-app, tai-khoan, lenh-telegram, ho-tro
+chinh-sach, quy-dinh, trung-thuc, quy-trinh, huong-dan-app, tai-khoan, lenh-telegram, ho-tro, van-hoa-hop-tac (9 mục)
 
 ## Trạng thái
-- [x] Khung web + router + 8 mục
-- [x] Nội dung thật: Đã hoàn thiện toàn bộ 8/8 mục (`chinh-sach`, `quy-dinh`, `trung-thuc`, `quy-trinh`, `huong-dan-app`, `tai-khoan`, `lenh-telegram`, `ho-tro`), không còn nội dung mẫu (draft).
+- [x] Khung web + router + 9 mục
+- [x] Nội dung thật: Đã hoàn thiện toàn bộ 9/9 mục (`chinh-sach`, `quy-dinh`, `trung-thuc`, `quy-trinh`, `huong-dan-app`, `tai-khoan`, `lenh-telegram`, `ho-tro`, `van-hoa-hop-tac`), không còn nội dung mẫu (draft).
 - [ ] Mục "Thời gian thử việc" (ý tưởng từ web tham khảo: "Hết tuần đầu tiên")
 - [ ] Tìm kiếm, ảnh minh họa, deploy
 
@@ -68,7 +69,7 @@ chinh-sach, quy-dinh, trung-thuc, quy-trinh, huong-dan-app, tai-khoan, lenh-tele
 Tìm kiếm nội dung, ảnh/video hướng dẫn app, FAQ gập mở, trang quản trị nội dung.
 
 ## Trang chủ
-Lưới thẻ có icon (emoji trong vòng tròn): 4 cột trên máy tính, 2 cột trên điện thoại. Mỗi mục trong `PAGES` cần thêm `icon` (emoji) và `tone` (`'o'` nền cam nhạt, `'b'` nền xanh nhạt). Trường `summary` hiện không hiển thị ở trang chủ (giữ để dùng sau).
+Lưới thẻ có icon (emoji trong vòng tròn): 3 cột (3×3) trên máy tính, 2 cột trên điện thoại. Mỗi mục trong `PAGES` cần thêm `icon` (emoji) và `tone` (`'o'` nền cam nhạt, `'b'` nền xanh nhạt). Trường `summary` hiện không hiển thị ở trang chủ (giữ để dùng sau).
 
 ## Kiểu trang nội dung
 Mỗi mục trong `PAGES` dùng 1 trong 2 kiểu:
@@ -211,3 +212,8 @@ Chỉ còn 2 mục chưa có nội dung thật: `lenh-telegram`, `ho-tro`.
   + **Bảo vệ dữ liệu Supabase (`functions/api/shipper/*`, `functions/_lib/supabase.js`):** Toàn bộ thao tác đọc/ghi bảng `shipper_confirmations` đi qua Cloudflare Pages Functions với khóa bí mật; hỗ trợ đúng chuẩn header cho cả key `sb_secret_...` (chỉ `apikey`) và legacy JWT (`apikey` + `Authorization: Bearer`). Bổ sung khóa vai trò phía máy chủ chống tự đổi `shipper_moi` sang `shipper_cu`.
   + **Chống XSS & an toàn CSV:** Bổ sung `escapeHtml` khi hiển thị tên, SĐT, trạng thái ở topbar và bảng quản trị; escape dấu ngoặc kép khi xuất CSV.
   + **Tạo `supabase_rls_hardening.sql`:** Script SQL bật RLS, xóa policy cũ và thu hồi quyền truy cập trực tiếp từ `anon`/`authenticated` trên bảng `shipper_confirmations`.
+- 2026-12-28: Thêm mục 9 **Văn hóa hợp tác** (`van-hoa-hop-tac`) bắt buộc xác nhận (9/9):
+  + **Nội dung 5 bước (`content.js`):** Tiền chiết khấu dùng để làm gì; vì sao tuyệt đối không đi đơn riêng; 3 rủi ro tài xế tự gánh khi đi đơn riêng (gồm cảnh báo chung kẻ gian giả làm khách); 4 nguyên tắc cốt lõi của Văn hóa hợp tác; chế tài xử lý & lời nhắn từ Ban quản lý CITISHIP.
+  + **Đồng bộ tiến độ 9/9 (`app.js`, `functions/_lib/supabase.js`, `functions/api/shipper/*.js`):** Thêm ánh xạ `van-hoa-hop-tac` → `van_hoa_hop_tac`, thêm hằng số `TOTAL_PAGES = 9`, helper `countConfirmedPages` / `countItemConfirmed` đếm theo cột thật; cập nhật trang chủ, khóa bài test, bảng Quản trị (cột `9. VH`) và xuất CSV.
+  + **Giao diện (`style.css`):** Đổi lưới trang chủ trên màn hình ≥ 640px sang 3 cột (3×3) cân đối cho 9 thẻ.
+  + **Database (`supabase_add_van_hoa_hop_tac.sql`):** Tạo file SQL thêm cột `van_hoa_hop_tac BOOLEAN NOT NULL DEFAULT FALSE`.

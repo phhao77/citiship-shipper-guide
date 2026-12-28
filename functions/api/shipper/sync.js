@@ -1,6 +1,7 @@
 import { jsonResponse } from '../../_lib/auth.js';
 import {
   ALLOWED_SHIPPER_ROLES,
+  TOTAL_PAGES,
   sanitizeName,
   sanitizePhone,
   supabaseFetch,
@@ -64,7 +65,7 @@ export async function onRequestPost({ request, env }) {
     }
 
     const initStatus =
-      role === 'shipper_moi' ? 'Shipper mới (Chưa thi)' : 'Đang đọc (0/8)';
+      role === 'shipper_moi' ? 'Shipper mới (Chưa thi)' : `Đang đọc (0/${TOTAL_PAGES})`;
     const inserted = await supabaseFetch(env, 'shipper_confirmations', {
       method: 'POST',
       prefer: 'return=representation',
@@ -72,7 +73,7 @@ export async function onRequestPost({ request, env }) {
         phone,
         name,
         role,
-        progress: '0/8',
+        progress: `0/${TOTAL_PAGES}`,
         status: initStatus,
         updated_at: now,
       },
