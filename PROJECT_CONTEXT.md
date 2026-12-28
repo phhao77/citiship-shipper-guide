@@ -228,3 +228,7 @@ Chỉ còn 2 mục chưa có nội dung thật: `lenh-telegram`, `ho-tro`.
 - 2026-12-28: Gắn liên kết **Test đường Cần Thơ** (`https://chayshipcantho.com/test-duong/`):
   + **Trang chủ (`app.js`, `style.css`):** Thêm thẻ banner ngang `.road-test-banner` nổi bật ngay dưới lưới 9 mục (3×3), hỗ trợ Dark Mode và mobile responsive.
   + **Lộ trình Shipper Mới (`app.js`):** Thêm nút chuyển tiếp sang Test đường Cần Thơ ngay trong khung Chúc mừng ĐẬU bài test trên Trang chủ và trên trang Kết quả (`#/exam-result`).
+- 2026-12-28: Thêm tìm kiếm nhanh tối giản & tinh chỉnh UX/SEO:
+  + **Tìm kiếm nhanh nội quy (`app.js`, `style.css`):** Thanh tìm kiếm 1 dòng gọn gàng trên Trang chủ (hỗ trợ tiếng Việt có dấu & không dấu), tự ẩn lưới 9 thẻ khi đang tìm để không rối mắt.
+  + **Cache-busting & Open Graph (`index.html`):** Thêm `?v=20261228` cho `style.css`, `content.js`, `app.js` và thẻ `meta description` + Open Graph để chia sẻ link qua Zalo/Telegram đẹp hơn.
+  + **Mobile & Dark Mode (`style.css`, `app.js`):** Cho thẻ thứ 9 giãn đều 2 cột trên mobile (`max-width: 639px`), tăng độ tương phản nhãn vai trò trên topbar ở Dark Mode và bổ sung `escapeHtml` cho tên/SĐT trong phòng thi.

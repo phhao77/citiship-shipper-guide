@@ -1763,6 +1763,18 @@ body.dark-mode .brand span {
 body.dark-mode .pill-name {
   color: #f8fafc;
 }
+body.dark-mode .pill-role.role-td {
+  background: rgba(59, 130, 246, 0.22);
+  color: #93c5fd;
+}
+body.dark-mode .pill-role.role-sp {
+  background: rgba(245, 124, 0, 0.22);
+  color: #fdba74;
+}
+body.dark-mode .pill-role.role-sp-moi {
+  background: rgba(16, 185, 129, 0.22);
+  color: #6ee7b7;
+}
 body.dark-mode .btn-theme-toggle {
   background: #1e293b;
   border-color: #334155;
@@ -3237,6 +3249,10 @@ body.dark-mode .rtb-tag {
 }
 
 @media (max-width: 639px) {
+  .grid .card:last-child:nth-child(odd) {
+    grid-column: span 2;
+    padding: 18px 20px;
+  }
   .road-test-banner {
     flex-wrap: wrap;
     gap: 12px;
@@ -3251,4 +3267,174 @@ body.dark-mode .rtb-tag {
     width: 100%;
     padding: 11px 16px;
   }
+}
+
+/* Ô tìm kiếm nhanh nội quy (Trang chủ) */
+.home-search-wrap {
+  margin: 0 0 14px;
+}
+.home-search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 14px;
+  box-shadow: 0 2px 10px -2px rgba(10, 56, 113, 0.05);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.home-search-box:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(245, 124, 0, 0.14);
+}
+.hs-icon {
+  font-size: 1rem;
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+#home-search-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.94rem;
+  color: var(--ink);
+  font-family: inherit;
+}
+#home-search-input::-webkit-search-cancel-button {
+  display: none;
+}
+#home-search-input::placeholder {
+  color: #94a3b8;
+}
+.hs-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 0.78rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.hs-clear:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+.home-search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.hs-count {
+  font-size: 0.84rem;
+  color: var(--muted);
+  padding: 0 4px;
+}
+.hs-item {
+  display: block;
+  text-decoration: none;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 13px 16px;
+  box-shadow: 0 2px 10px -4px rgba(10, 56, 113, 0.08);
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+.hs-item:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.hs-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.hs-item-cat {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #b45a00;
+}
+.hs-item-step {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: #f1f5f9;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.hs-item-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 3px;
+}
+.hs-item-snippet {
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.hs-empty {
+  text-align: center;
+  padding: 24px 16px;
+  background: #ffffff;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+body.dark-mode .home-search-box {
+  background: #1e293b;
+  border-color: #334155;
+}
+body.dark-mode .home-search-box:focus-within {
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+}
+body.dark-mode #home-search-input {
+  color: #f8fafc;
+}
+body.dark-mode #home-search-input::placeholder {
+  color: #64748b;
+}
+body.dark-mode .hs-clear {
+  background: #334155;
+  color: #cbd5e1;
+}
+body.dark-mode .hs-clear:hover {
+  background: #475569;
+  color: #f8fafc;
+}
+body.dark-mode .hs-item,
+body.dark-mode .hs-empty {
+  background: #1e293b;
+  border-color: #334155;
+}
+body.dark-mode .hs-item:hover {
+  border-color: #f59e0b;
+}
+body.dark-mode .hs-item-cat {
+  color: #fdba74;
+}
+body.dark-mode .hs-item-step {
+  background: #0f172a;
+  color: #94a3b8;
+}
+body.dark-mode .hs-item-title {
+  color: #f8fafc;
+}
+body.dark-mode .hs-item-snippet,
+body.dark-mode .hs-count,
+body.dark-mode .hs-empty {
+  color: #94a3b8;
 }

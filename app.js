@@ -837,6 +837,145 @@ function getShipperBikeSvg() {
   </svg>`;
 }
 
+// Tìm kiếm nhanh nội quy (hỗ trợ cả tiếng Việt có dấu & không dấu)
+let cachedHomeSearchIndex = null;
+
+function normalizeVi(str) {
+  return String(str || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd');
+}
+
+function stripHtmlText(html) {
+  return String(html || '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function getHomeSearchIndex() {
+  if (cachedHomeSearchIndex) return cachedHomeSearchIndex;
+  const items = [];
+  for (const page of PAGES) {
+    if (Array.isArray(page.steps) && page.steps.length > 0) {
+      page.steps.forEach((step, idx) => {
+        const plainText = stripHtmlText(step.html);
+        items.push({
+          pageId: page.id,
+          pageIcon: page.icon || '📄',
+          pageTitle: page.title || '',
+          stepNum: idx + 1,
+          stepTitle: step.title || '',
+          plainText,
+          normTitle: normalizeVi(`${page.title || ''} ${step.title || ''}`),
+          normText: normalizeVi(plainText)
+        });
+      });
+    } else if (page.html) {
+      const plainText = stripHtmlText(page.html);
+      items.push({
+        pageId: page.id,
+        pageIcon: page.icon || '📄',
+        pageTitle: page.title || '',
+        stepNum: 1,
+        stepTitle: page.title || '',
+        plainText,
+        normTitle: normalizeVi(page.title || ''),
+        normText: normalizeVi(plainText)
+      });
+    }
+  }
+  cachedHomeSearchIndex = items;
+  return items;
+}
+
+function buildSearchSnippet(plainText, firstToken) {
+  if (!plainText) return '';
+  const norm = normalizeVi(plainText);
+  const idx = firstToken ? norm.indexOf(firstToken) : -1;
+  if (idx === -1 || plainText.length <= 120) {
+    return plainText.length > 120 ? plainText.slice(0, 120).trim() + '...' : plainText;
+  }
+  const start = Math.max(0, idx - 35);
+  const end = Math.min(plainText.length, start + 115);
+  const prefix = start > 0 ? '...' : '';
+  const suffix = end < plainText.length ? '...' : '';
+  return prefix + plainText.slice(start, end).trim() + suffix;
+}
+
+function handleHomeSearch(val) {
+  const q = String(val || '').trim();
+  const grid = document.getElementById('home-grid');
+  const resultsEl = document.getElementById('home-search-results');
+  const clearBtn = document.getElementById('home-search-clear');
+  if (!grid || !resultsEl) return;
+
+  if (!q) {
+    grid.style.display = '';
+    resultsEl.style.display = 'none';
+    resultsEl.innerHTML = '';
+    if (clearBtn) clearBtn.style.display = 'none';
+    return;
+  }
+
+  if (clearBtn) clearBtn.style.display = 'inline-flex';
+  grid.style.display = 'none';
+  resultsEl.style.display = 'flex';
+
+  const tokens = normalizeVi(q).split(/\s+/).filter(Boolean);
+  const matches = getHomeSearchIndex()
+    .map(item => {
+      const combined = `${item.normTitle} ${item.normText}`;
+      const ok = tokens.every(t => combined.includes(t));
+      if (!ok) return null;
+      const titleHits = tokens.filter(t => item.normTitle.includes(t)).length;
+      return { item, score: titleHits * 10 + (item.normTitle.includes(tokens[0]) ? 5 : 0) };
+    })
+    .filter(Boolean)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 12);
+
+  if (matches.length === 0) {
+    resultsEl.innerHTML = `<div class="hs-empty">Không tìm thấy nội dung phù hợp với "<b>${escapeHtml(q)}</b>". Thử từ khóa ngắn hơn (VD: đồng phục, phạt, boom, chiết khấu).</div>`;
+    return;
+  }
+
+  resultsEl.innerHTML = `
+    <div class="hs-count">Tìm thấy <b>${matches.length}</b> mục liên quan</div>
+    ${matches.map(({ item }) => {
+      const snippet = buildSearchSnippet(item.plainText, tokens[0]);
+      return `
+        <a class="hs-item" href="#/${item.pageId}/${item.stepNum}">
+          <div class="hs-item-top">
+            <span class="hs-item-cat">${item.pageIcon} ${escapeHtml(item.pageTitle)}</span>
+            <span class="hs-item-step">Ý ${item.stepNum}</span>
+          </div>
+          <div class="hs-item-title">${escapeHtml(item.stepTitle)}</div>
+          ${snippet ? `<div class="hs-item-snippet">${escapeHtml(snippet)}</div>` : ''}
+        </a>
+      `;
+    }).join('')}
+  `;
+}
+window.handleHomeSearch = handleHomeSearch;
+
+function clearHomeSearch() {
+  const input = document.getElementById('home-search-input');
+  if (input) {
+    input.value = '';
+    handleHomeSearch('');
+    input.focus();
+  }
+}
+window.clearHomeSearch = clearHomeSearch;
+
 // Helper tạo SVG thời tiết vector sắc nét, chuẩn không vỡ hạt
 // Render Trang chủ
 function renderHome() {
@@ -931,7 +1070,15 @@ function renderHome() {
       <p class="intro">${SITE.intro}</p>
       ${progressBanner}
     </div>
-    <div class="grid">
+    <div class="home-search-wrap">
+      <div class="home-search-box">
+        <span class="hs-icon">🔍</span>
+        <input type="search" id="home-search-input" placeholder="Tìm nhanh nội quy (VD: đồng phục, phạt, chiết khấu, boom hàng)..." oninput="handleHomeSearch(this.value)" autocomplete="off">
+        <button type="button" id="home-search-clear" class="hs-clear" style="display:none;" onclick="clearHomeSearch()" title="Xóa tìm kiếm">✕</button>
+      </div>
+    </div>
+    <div id="home-search-results" class="home-search-results" style="display:none;"></div>
+    <div class="grid" id="home-grid">
       ${PAGES.map(p => {
         const isDone = isShip && confirmed[p.id];
         return `
@@ -1126,7 +1273,7 @@ function renderExam() {
       <div class="exam-topbar">
         <div class="exam-brand-row">
           <span class="exam-badge-tag">🔒 LÀM BÀI TEST</span>
-          <span class="exam-user-tag">Tài xế: <b>${user.name}</b> (${user.phone})</span>
+          <span class="exam-user-tag">Tài xế: <b>${escapeHtml(user.name)}</b> (${escapeHtml(user.phone)})</span>
         </div>
         <div class="exam-counter-pill">
           <span>Tiến độ làm bài:</span>
