@@ -12,16 +12,37 @@ function retakeExam() {
 }
 window.retakeExam = retakeExam;
 
-// Supabase Configuration
-const SUPABASE_URL = 'https://xftqqtoooojvgudhvjgg.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_43ximDxkHgLWrlQFFprJuA_NL9XRa5E';
-const supabaseClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+// Helper gọi API nội bộ (Cloudflare Pages Functions) và chống XSS
+function escapeHtml(val) {
+  return String(val ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+async function apiJson(url, options = {}) {
+  const res = await fetch(url, {
+    credentials: 'same-origin',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...(options.headers || {})
+    }
+  });
+  let data = null;
+  try {
+    data = await res.json();
+  } catch (e) {
+    data = null;
+  }
+  return { ok: res.ok, status: res.status, data };
+}
 
 // Quản lý User State trong LocalStorage
 const USER_KEY = 'citiship_user';
 const CONFIRM_KEY = 'citiship_confirmed_pages';
-const ADMIN_PIN_KEY = 'citiship_admin_auth';
-const DEFAULT_PIN = '07072002'; // Mã PIN quản trị
 
 function getUser() {
   try {
@@ -122,7 +143,7 @@ function renderUserPill() {
   userInfoEl.innerHTML = `
     ${themeBtn}
     ${adminBtn}
-    <span class="pill-name">${user.name}</span>
+    <span class="pill-name">${escapeHtml(user.name)}</span>
     <span class="pill-role ${roleInfo.cls}">${roleInfo.name}</span>
     <button class="btn-logout" title="Đổi thông tin" onclick="logoutUser()">Đổi</button>
   `;
@@ -216,49 +237,39 @@ async function handleLoginSubmit(e) {
   const user = { name, phone, role };
   setUser(user);
 
-  // Nếu là Shipper, đồng bộ hoặc khởi tạo trên Supabase
-  if (isShip && supabaseClient) {
+  // Nếu là Shipper, đồng bộ hoặc khởi tạo qua API máy chủ
+  if (isShip) {
     try {
-      const { data, error } = await supabaseClient
-        .from('shipper_confirmations')
-        .select('*')
-        .eq('phone', phone)
-        .maybeSingle();
+      const { ok, data: result } = await apiJson('/api/shipper/sync', {
+        method: 'POST',
+        body: JSON.stringify({ name, phone, role })
+      });
 
-      if (data) {
-        // Đồng bộ các mục đã tick từ Supabase về máy
+      if (ok && result && result.record) {
+        const record = result.record;
+        // Đồng bộ các mục đã tick từ máy chủ về máy
         const confirmed = {};
         for (const [pId, col] of Object.entries(PAGE_COL_MAP)) {
-          if (data[col]) confirmed[pId] = true;
+          if (record[col]) confirmed[pId] = true;
         }
         setLocalConfirmed(confirmed);
 
         // Đồng bộ điểm thi nếu đã có
-        if (data.exam_score !== undefined && data.exam_score !== null) {
-          user.exam_score = data.exam_score;
-          user.exam_status = data.exam_status;
-          setUser(user);
+        if (record.exam_score !== undefined && record.exam_score !== null) {
+          user.exam_score = record.exam_score;
+          user.exam_status = record.exam_status;
         }
 
-        // Cập nhật lại role và họ tên mới nhất
-        await supabaseClient.from('shipper_confirmations').update({
-          name: name,
-          role: role,
-          updated_at: new Date().toISOString()
-        }).eq('phone', phone);
-      } else {
-        // Chưa có thì tạo dòng mới
-        const initStatus = role === 'shipper_moi' ? 'Shipper mới (Chưa thi)' : 'Đang đọc (0/8)';
-        await supabaseClient.from('shipper_confirmations').insert([{
-          phone: phone,
-          name: name,
-          role: role,
-          progress: '0/8',
-          status: initStatus
-        }]);
+        // Khóa vai trò nếu tài khoản đang là Shipper Mới chưa hoàn thành test
+        if (result.roleLocked) {
+          user.role = 'shipper_moi';
+          alert('Tài khoản của bạn đang ở vai trò Shipper Mới và cần hoàn thành bài test trước khi chuyển sang Đang chạy.');
+        }
+
+        setUser(user);
       }
     } catch (err) {
-      console.warn('Lỗi kết nối Supabase:', err);
+      console.warn('Lỗi kết nối máy chủ:', err);
     }
   }
 
@@ -284,43 +295,25 @@ async function confirmPage(pageId) {
   setLocalConfirmed(confirmed);
 
   const count = Object.keys(confirmed).length;
-  const progressText = `${count}/8`;
-  let statusText = `Đang đọc (${count}/8)`;
 
-  if (count === 8) {
-    if (user.role === 'shipper_moi') {
-      statusText = user.exam_status === 'passed' ? `ĐẬU TEST (${user.exam_score}/22)` : 'Đã training 8/8 (Chờ test)';
-    } else {
-      statusText = 'HOÀN THÀNH ✅';
-    }
-  }
-
-  // 2. Đồng bộ lên Supabase
-  if (supabaseClient) {
-    try {
-      const colName = PAGE_COL_MAP[pageId];
-      const updateData = {
+  // 2. Đồng bộ qua API máy chủ
+  try {
+    await apiJson('/api/shipper/confirm', {
+      method: 'POST',
+      body: JSON.stringify({
+        phone: user.phone,
         name: user.name,
         role: user.role,
-        progress: progressText,
-        status: statusText,
-        updated_at: new Date().toISOString()
-      };
-      if (colName) updateData[colName] = true;
-
-      await supabaseClient
-        .from('shipper_confirmations')
-        .upsert({
-          phone: user.phone,
-          ...updateData
-        }, { onConflict: 'phone' });
-    } catch (err) {
-      console.warn('Không thể gửi lên Supabase:', err);
-    }
+        pageId,
+        confirmedPages: Object.keys(confirmed)
+      })
+    });
+  } catch (err) {
+    console.warn('Không thể gửi xác nhận lên máy chủ:', err);
   }
 
   if (user.role === 'shipper_moi' && count === 8) {
-    alert('🎉 Chúc mừng bạn đã hoàn thành training 8/8 mục nội quy!\nHệ thống sẽ mở khóa và chuyển bạn đến Làm bài test kiến thức (${EXAM_QUESTIONS.length} câu).');
+    alert(`🎉 Chúc mừng bạn đã hoàn thành training 8/8 mục nội quy!\nHệ thống sẽ mở khóa và chuyển bạn đến Làm bài test kiến thức (${EXAM_QUESTIONS.length} câu).`);
     location.hash = '#/exam';
   } else {
     alert('Đã ghi nhận bạn hiểu rõ quy định này! Cảm ơn bạn.');
@@ -331,20 +324,43 @@ async function confirmPage(pageId) {
 // Trang Quản Trị / Báo Cáo (#/admin)
 async function renderAdmin() {
   document.title = 'Quản trị - Theo dõi xác nhận Shipper | Citiship';
-  
-  // Kiểm tra mã PIN quản trị
-  const isAuth = sessionStorage.getItem(ADMIN_PIN_KEY);
-  if (!isAuth) {
+
+  app.innerHTML = `
+    <div class="admin-auth-box">
+      <div class="spinner" style="margin: 0 auto 12px;"></div>
+      <p class="auth-subtitle">Đang kiểm tra phiên quản trị...</p>
+    </div>
+  `;
+
+  let session = { authenticated: false, configured: true };
+  let sessionError = '';
+  try {
+    const { ok, data } = await apiJson('/api/admin/session', { method: 'GET' });
+    if (ok && data) {
+      session = data;
+    } else {
+      sessionError = (data && data.error) || 'Không thể kiểm tra phiên quản trị từ máy chủ.';
+    }
+  } catch (err) {
+    sessionError = 'Không thể kết nối máy chủ xác thực.';
+  }
+
+  if (!session.authenticated) {
+    const configNotice = session.configured === false
+      ? '<p style="color: #dc2626; font-size: 13px; margin: 0 0 12px; line-height: 1.5;">Máy chủ chưa cấu hình biến môi trường <b>ADMIN_PIN</b> trên Cloudflare Pages.</p>'
+      : (sessionError ? `<p style="color: #dc2626; font-size: 13px; margin: 0 0 12px; line-height: 1.5;">${escapeHtml(sessionError)}</p>` : '');
     app.innerHTML = `
       <div class="admin-auth-box">
         <div class="auth-icon-circle">🔒</div>
         <h2>Khu Vực Quản Trị</h2>
         <p class="auth-subtitle">Vui lòng nhập mã PIN quản lý để truy cập báo cáo xác nhận:</p>
+        ${configNotice}
         <form onsubmit="handleAdminAuth(event)">
           <div class="pin-input-wrap">
-            <input type="password" id="admin-pin-input" placeholder="••••" maxlength="10" autofocus required>
+            <input type="password" id="admin-pin-input" placeholder="••••" maxlength="32" autocomplete="current-password" autofocus required>
           </div>
-          <button type="submit" class="btn-admin-primary">Mở bảng dữ liệu →</button>
+          <div id="admin-auth-error" style="color: #dc2626; font-size: 13px; margin: -6px 0 12px; min-height: 18px;"></div>
+          <button type="submit" id="btn-admin-login" class="btn-admin-primary">Mở bảng dữ liệu →</button>
         </form>
         <a class="auth-back-link" href="#/">← Quay về trang chủ</a>
       </div>
@@ -366,7 +382,7 @@ async function renderAdmin() {
       <div class="admin-title-row">
         <div>
           <h1>📊 Bảng Điều Hành & Theo Dõi Shipper</h1>
-          <p class="intro">Dữ liệu thời gian thực được đồng bộ trực tiếp từ hệ thống Supabase.</p>
+          <p class="intro">Dữ liệu thời gian thực được bảo vệ và đồng bộ qua máy chủ Citiship.</p>
         </div>
       </div>
 
@@ -397,7 +413,7 @@ async function renderAdmin() {
     <div id="admin-table-container" class="admin-table-wrap">
       <div class="admin-loading-state">
         <div class="spinner"></div>
-        <p>Đang tải dữ liệu từ Supabase...</p>
+        <p>Đang tải dữ liệu...</p>
       </div>
     </div>
   `;
@@ -405,27 +421,62 @@ async function renderAdmin() {
   loadAdminData();
 }
 
-function handleAdminAuth(e) {
+async function handleAdminAuth(e) {
   e.preventDefault();
-  const inputPin = document.getElementById('admin-pin-input').value.trim();
-  if (inputPin === DEFAULT_PIN) {
-    sessionStorage.setItem(ADMIN_PIN_KEY, 'true');
-    renderAdmin();
-  } else {
-    alert('Mã PIN không chính xác! Vui lòng thử lại.');
-    const input = document.getElementById('admin-pin-input');
+  const input = document.getElementById('admin-pin-input');
+  const errorEl = document.getElementById('admin-auth-error');
+  const btn = document.getElementById('btn-admin-login');
+  const inputPin = input ? input.value.trim() : '';
+  if (!inputPin) return;
+
+  if (btn) {
+    btn.disabled = true;
+    btn.innerText = 'Đang kiểm tra...';
+  }
+  if (errorEl) errorEl.textContent = '';
+
+  try {
+    const { ok, data } = await apiJson('/api/admin/login', {
+      method: 'POST',
+      body: JSON.stringify({ pin: inputPin })
+    });
+
+    if (ok && data && data.ok) {
+      renderAdmin();
+      return;
+    }
+
+    const msg = (data && data.error) || 'Mã PIN không chính xác! Vui lòng thử lại.';
+    if (errorEl) {
+      errorEl.textContent = msg;
+    } else {
+      alert(msg);
+    }
     if (input) {
       input.value = '';
       input.focus();
     }
+  } catch (err) {
+    const msg = 'Không thể kết nối máy chủ xác thực. Vui lòng thử lại.';
+    if (errorEl) errorEl.textContent = msg;
+    else alert(msg);
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerText = 'Mở bảng dữ liệu →';
+    }
   }
 }
 
-function logoutAdmin() {
-  if (confirm('Bạn có muốn khóa trang quản trị không?')) {
-    sessionStorage.removeItem(ADMIN_PIN_KEY);
-    renderAdmin();
+async function logoutAdmin() {
+  if (!confirm('Bạn có muốn khóa trang quản trị không?')) return;
+  try {
+    await apiJson('/api/admin/logout', { method: 'POST' });
+  } catch (err) {
+    console.warn('Lỗi đăng xuất quản trị:', err);
   }
+  cachedAdminList = [];
+  renderAdmin();
 }
 
 let cachedAdminList = [];
@@ -477,24 +528,21 @@ async function loadAdminData() {
   const container = document.getElementById('admin-table-container');
   if (!container) return;
 
-  if (!supabaseClient) {
-    container.innerHTML = `<div class="admin-empty-state"><p style="color: #ef4444;">Chưa cấu hình Supabase Client!</p></div>`;
-    return;
-  }
-
   try {
-    const { data, error } = await supabaseClient
-      .from('shipper_confirmations')
-      .select('*')
-      .order('updated_at', { ascending: false });
+    const { ok, status, data } = await apiJson('/api/admin/shippers', { method: 'GET' });
+    if (status === 401) {
+      renderAdmin();
+      return;
+    }
+    if (!ok) {
+      throw new Error((data && data.error) || `Lỗi máy chủ HTTP ${status}`);
+    }
 
-    if (error) throw error;
-
-    cachedAdminList = data || [];
+    cachedAdminList = (data && Array.isArray(data.data)) ? data.data : [];
     renderAdminStats(cachedAdminList);
     filterAdminTable();
   } catch (err) {
-    container.innerHTML = `<div class="admin-empty-state"><p style="color: #ef4444;">Lỗi tải dữ liệu: ${err.message}</p></div>`;
+    container.innerHTML = `<div class="admin-empty-state"><p style="color: #ef4444;">Lỗi tải dữ liệu: ${escapeHtml(err.message)}</p></div>`;
   }
 }
 
@@ -520,7 +568,7 @@ function renderAdminTable(list) {
     const isCompleted = item.progress === '8/8' || (item.status && item.status.includes('HOÀN THÀNH'));
     const statusBadge = isCompleted 
       ? `<span class="badge-done"><span class="badge-dot"></span>Hoàn thành</span>` 
-      : `<span class="badge-reading"><span class="badge-dot"></span>${item.status || item.progress || 'Đang đọc'}</span>`;
+      : `<span class="badge-reading"><span class="badge-dot"></span>${escapeHtml(item.status || item.progress || 'Đang đọc')}</span>`;
 
     const d = item.updated_at ? new Date(item.updated_at) : null;
     const timeStr = d ? `${d.getHours().toString().padStart(2, '0')}:${d.getMinutes().toString().padStart(2, '0')} · ${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}` : '-';
@@ -564,9 +612,9 @@ function renderAdminTable(list) {
       <tr>
         <td class="col-stt">${idx + 1}</td>
         <td class="col-name">
-          <div class="shipper-name">${item.name}</div>
+          <div class="shipper-name">${escapeHtml(item.name)}</div>
         </td>
-        <td class="col-phone"><span class="phone-chip">${item.phone}</span></td>
+        <td class="col-phone"><span class="phone-chip">${escapeHtml(item.phone)}</span></td>
         <td class="col-role">${roleBadge}</td>
         <td class="col-tick">${tick(item.chinh_sach)}</td>
         <td class="col-tick">${tick(item.quy_dinh)}</td>
@@ -651,6 +699,7 @@ function exportToCSV() {
 
   cachedAdminList.forEach((item, idx) => {
     const t = (val) => val ? 'Đã hiểu' : 'Chưa';
+    const csvCell = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
     const roleTxt = item.role === 'shipper_moi' ? 'Shipper Mới' : 'Shipper Đang chạy';
     let examTxt = 'Miễn test';
     if (item.role === 'shipper_moi') {
@@ -663,9 +712,9 @@ function exportToCSV() {
 
     const row = [
       idx + 1,
-      `"${item.name || ''}"`,
-      `"${item.phone || ''}"`,
-      `"${roleTxt}"`,
+      csvCell(item.name || ''),
+      csvCell(item.phone || ''),
+      csvCell(roleTxt),
       t(item.chinh_sach),
       t(item.quy_dinh),
       t(item.trung_thuc),
@@ -675,9 +724,9 @@ function exportToCSV() {
       t(item.lenh_telegram),
       t(item.ho_tro),
       item.progress || '0/8',
-      `"${examTxt}"`,
-      `"${item.status || ''}"`,
-      `"${item.updated_at || ''}"`
+      csvCell(examTxt),
+      csvCell(item.status || ''),
+      csvCell(item.updated_at || '')
     ];
     csv += row.join(',') + '\n';
   });
@@ -1059,24 +1108,24 @@ async function handleExamSubmit(e) {
   user.exam_completed_at = new Date().toISOString();
   setUser(user);
 
-  // Đồng bộ kết quả lên Supabase ngầm (không chờ mạng tránh treo nút nộp bài)
-  if (supabaseClient && user.phone) {
-    const statusText = isPassed 
-      ? `ĐẬU TEST (${correctCount}/${totalQuestions})` 
-      : (failedRedCount > 0 ? `RỚT TEST (Sai ${failedRedCount} câu Đỏ)` : `RỚT TEST (${correctCount}/${totalQuestions})`);
-    
-    supabaseClient.from('shipper_confirmations').upsert({
-      phone: user.phone,
-      name: user.name,
-      role: user.role,
-      progress: '8/8',
-      status: statusText,
-      exam_score: correctCount,
-      exam_status: isPassed ? 'passed' : 'failed',
-      updated_at: new Date().toISOString()
-    }, { onConflict: 'phone' }).then(({ error }) => {
-      if (error) console.warn('Lỗi lưu kết quả Supabase:', error);
-    }).catch(err => console.warn('Lỗi kết nối Supabase:', err));
+  // Đồng bộ kết quả lên máy chủ ngầm (không chờ mạng tránh treo nút nộp bài)
+  if (user.phone) {
+    fetch('/api/shipper/exam', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        phone: user.phone,
+        name: user.name,
+        role: user.role,
+        exam_score: correctCount,
+        total_questions: totalQuestions,
+        failed_red_count: failedRedCount,
+        exam_status: isPassed ? 'passed' : 'failed'
+      })
+    }).then(res => {
+      if (!res.ok) console.warn('Lỗi lưu kết quả máy chủ:', res.status);
+    }).catch(err => console.warn('Lỗi kết nối máy chủ:', err));
   }
 
   // Chuyển ngay lập tức sang trang kết quả mượt mà 0ms
@@ -1373,14 +1422,17 @@ window.approveShipper = async function(phone) {
   if (!confirm(`Bạn có chắc chắn muốn duyệt tài xế có SĐT ${phone} thành "Shipper Đang chạy" (Miễn test) không?`)) {
     return;
   }
-  if (!supabaseClient) return;
   try {
-    const { error } = await supabaseClient.from('shipper_confirmations').update({
-      role: 'shipper_cu',
-      status: 'Đã duyệt (Đang chạy)',
-      updated_at: new Date().toISOString()
-    }).eq('phone', phone);
-    if (error) throw error;
+    const { ok, status, data } = await apiJson('/api/admin/approve', {
+      method: 'POST',
+      body: JSON.stringify({ phone })
+    });
+    if (status === 401) {
+      alert('Phiên quản trị đã hết hạn. Vui lòng đăng nhập lại.');
+      renderAdmin();
+      return;
+    }
+    if (!ok) throw new Error((data && data.error) || `Lỗi máy chủ HTTP ${status}`);
     alert(`Đã duyệt tài xế ${phone} thành công!`);
     loadAdminData();
   } catch (err) {

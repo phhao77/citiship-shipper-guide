@@ -20,12 +20,30 @@ HTML + CSS + JavaScript thuần. Chạy bằng cách mở `index.html` hoặc ho
 ## Cấu trúc file
 | File | Vai trò |
 |---|---|
-| `index.html` | Khung trang, nạp CSS/JS |
+| `index.html` | Khung trang, nạp CSS/JS (không nạp Supabase SDK phía trình duyệt) |
 | `style.css` | Toàn bộ style |
 | `content.js` | **Nội dung**: `SITE` (tiêu đề, giới thiệu) và `PAGES` (danh sách mục) |
-| `app.js` | Router theo hash (`#/` trang chủ, `#/<id>` trang nội dung), render |
+| `app.js` | Router theo hash (`#/` trang chủ, `#/<id>` trang nội dung, `#/admin`), gọi API `/api/*` |
+| `functions/_lib/auth.js` | Tiện ích xác thực quản trị phía máy chủ (so sánh PIN timing-safe, cookie HMAC-SHA256 `HttpOnly; Secure; SameSite=Strict`) |
+| `functions/_lib/supabase.js` | Helper gọi Supabase REST API từ máy chủ (hỗ trợ cả `sb_secret_...` và legacy JWT `service_role`) |
+| `functions/api/admin/login.js` | `POST /api/admin/login` — kiểm tra `ADMIN_PIN` trên máy chủ và cấp cookie phiên |
+| `functions/api/admin/session.js` | `GET /api/admin/session` — kiểm tra trạng thái phiên quản trị và cấu hình môi trường |
+| `functions/api/admin/logout.js` | `POST /api/admin/logout` — xóa cookie phiên quản trị |
+| `functions/api/admin/shippers.js` | `GET /api/admin/shippers` — trả danh sách xác nhận (yêu cầu cookie quản trị) |
+| `functions/api/admin/approve.js` | `POST /api/admin/approve` — duyệt Shipper Mới thành Đang chạy (yêu cầu cookie quản trị) |
+| `functions/api/shipper/sync.js` | `POST /api/shipper/sync` — đồng bộ/tạo shipper và khóa vai trò phía máy chủ |
+| `functions/api/shipper/confirm.js` | `POST /api/shipper/confirm` — lưu xác nhận từng mục nội quy (1–8) |
+| `functions/api/shipper/exam.js` | `POST /api/shipper/exam` — lưu kết quả bài test |
+| `supabase_rls_hardening.sql` | SQL bật RLS, xóa policy cũ và thu hồi quyền `anon`/`authenticated` trên `shipper_confirmations` |
 | `PROJECT_CONTEXT.md` | File này |
 | `AGENTS.md` | Nhắc AI đọc context |
+
+## Biến môi trường Cloudflare Pages (bắt buộc)
+Cấu hình tại **Cloudflare Dashboard → Workers & Pages → `quydinh-citiship` → Settings → Variables and Secrets** (sau đó bấm **Retry deployment**):
+- `ADMIN_PIN` *(Secret)*: Mã PIN quản trị mới (không lưu trong mã nguồn).
+- `SUPABASE_SERVICE_ROLE_KEY` *(Secret)*: Khóa bí mật Supabase (`sb_secret_...` hoặc legacy `service_role` JWT).
+- `ADMIN_SESSION_SECRET` *(Secret, khuyến nghị)*: Chuỗi ngẫu nhiên để ký cookie phiên; nếu bỏ trống sẽ suy ra từ `ADMIN_PIN`.
+- `SUPABASE_URL` *(tùy chọn)*: URL dự án Supabase (mặc định trỏ về dự án hiện tại).
 
 ## Cách hoạt động
 - Trang chủ: danh sách các mục từ `PAGES`.
@@ -90,7 +108,7 @@ Chỉ còn 2 mục chưa có nội dung thật: `lenh-telegram`, `ho-tro`.
   + Nâng cấp bảng dữ liệu: Chip SĐT monospace, tick tròn xanh (✓) và gạch xám (-) tinh tế cho 8 mục, thanh tiến độ mini có % hoàn thành, huy hiệu trạng thái có chấm tròn phát sáng (badge-dot).
   + Thêm nút "Khóa PIN" nhanh (`logoutAdmin`), thanh đếm số lượng shipper hiển thị, hiệu ứng hover từng dòng, trạng thái loading spinner và empty state khi tìm kiếm.
   + Thiết kế lại giao diện nhập mã PIN bảo mật sang trọng, hiện đại.
-- 2026-11-03: Thêm nút truy cập Quản trị "📊 Quản trị" trực tiếp trên thanh topbar và chân trang chủ; Đổi mã PIN trang quản trị (#/admin) sang `07072002`.
+- 2026-11-03: Thêm nút truy cập Quản trị "📊 Quản trị" trực tiếp trên thanh topbar và chân trang chủ; Đổi mã PIN trang quản trị (#/admin) [đã gỡ giá trị cũ để bảo mật].
 - 2026-11-03: Nâng cấp toàn diện thẩm mỹ giao diện & khắc phục khoảng trắng dư thừa ở đáy trang:
   + Nền ambient gradient nhận diện Citiship (ánh sáng xanh navy + cam nhẹ) có chiều sâu hiện đại.
   + Topbar kính mờ (glassmorphism) kèm bóng đổ tinh tế.
@@ -187,3 +205,9 @@ Chỉ còn 2 mục chưa có nội dung thật: `lenh-telegram`, `ho-tro`.
     * Sửa câu 18: Lệnh kết thúc ca chuẩn của shipper chỉ là `/vt off` (loại bỏ hoàn toàn `/hetca`).
     * Sửa câu 19: Đổi thành câu hỏi về cú pháp báo phí công nợ phát sinh (`/congno [số tiền]k [mô tả]`).
     * Khắc phục triệt để lỗi treo nút nộp bài test: Chuyển tiến trình đồng bộ Supabase sang chế độ ngầm (non-blocking), gọi trực tiếp `renderExamResult()` tức thì, đảm bảo nộp bài test chuyển trang kết quả 0ms không bao giờ bị đơ.
+- 2026-12-28: Chuyển xác thực mã PIN quản trị và toàn bộ truy vấn Supabase về máy chủ (Cloudflare Pages Functions):
+  + **Gỡ bỏ bí mật và key khỏi trình duyệt:** Xóa hoàn toàn mã PIN hardcode, `ADMIN_PIN_KEY`, `SUPABASE_URL`, `SUPABASE_KEY` và CDN `@supabase/supabase-js` khỏi `index.html` và `app.js`.
+  + **Xác thực quản trị phía máy chủ (`functions/api/admin/*`):** Kiểm tra `ADMIN_PIN` bằng so sánh an toàn theo thời gian (băm SHA-256 trước khi XOR), làm chậm phản hồi khi nhập sai PIN, cấp cookie phiên ký HMAC-SHA256 (`HttpOnly; Secure; SameSite=Strict`, hạn 12 giờ).
+  + **Bảo vệ dữ liệu Supabase (`functions/api/shipper/*`, `functions/_lib/supabase.js`):** Toàn bộ thao tác đọc/ghi bảng `shipper_confirmations` đi qua Cloudflare Pages Functions với khóa bí mật; hỗ trợ đúng chuẩn header cho cả key `sb_secret_...` (chỉ `apikey`) và legacy JWT (`apikey` + `Authorization: Bearer`). Bổ sung khóa vai trò phía máy chủ chống tự đổi `shipper_moi` sang `shipper_cu`.
+  + **Chống XSS & an toàn CSV:** Bổ sung `escapeHtml` khi hiển thị tên, SĐT, trạng thái ở topbar và bảng quản trị; escape dấu ngoặc kép khi xuất CSV.
+  + **Tạo `supabase_rls_hardening.sql`:** Script SQL bật RLS, xóa policy cũ và thu hồi quyền truy cập trực tiếp từ `anon`/`authenticated` trên bảng `shipper_confirmations`.
