@@ -87,6 +87,7 @@ const EXAM_HISTORY_KEY = 'citiship_last_exam_ids';
 const EXAM_SIZE = (typeof EXAM_CONFIG !== 'undefined' && EXAM_CONFIG.totalPerSession) ? EXAM_CONFIG.totalPerSession : 25;
 const EXAM_RED_COUNT = (typeof EXAM_CONFIG !== 'undefined' && EXAM_CONFIG.redPerSession) ? EXAM_CONFIG.redPerSession : 8;
 const EXAM_PASS_RATIO = (typeof EXAM_CONFIG !== 'undefined' && EXAM_CONFIG.passRatio) ? EXAM_CONFIG.passRatio : 0.85;
+const ROAD_TEST_URL = 'https://chayshipcantho.com/test-duong/';
 
 function shuffleArray(arr) {
   const copy = [...arr];
@@ -877,6 +878,7 @@ function renderHome() {
               <h4>Chúc mừng! Bạn đã ĐẠT bài test Citiship!</h4>
               <p>Điểm số bài test: <b>${user.exam_score}/${userExamTotal} câu (Đạt chuẩn ≥ 85% &amp; Đúng 100% câu Đỏ)</b>. Dữ liệu đã được lưu trên hệ thống để cấp phép vào ca hoạt động.</p>
               <div class="nsc-actions">
+                <a href="${ROAD_TEST_URL}" target="_blank" rel="noopener noreferrer" class="btn-exam-road">🗺️ Test đường Cần Thơ ↗</a>
                 <a href="#/exam-result" class="btn-exam-outline">📄 Xem lại kết quả test</a>
                 <a href="javascript:void(0)" onclick="retakeExam()" class="btn-exam-outline">🔄 Làm lại bài test</a>
               </div>
@@ -942,6 +944,17 @@ function renderHome() {
         `;
       }).join('')}
     </div>
+    <a class="road-test-banner" href="${ROAD_TEST_URL}" target="_blank" rel="noopener noreferrer">
+      <div class="rtb-icon">🗺️</div>
+      <div class="rtb-content">
+        <div class="rtb-title-row">
+          <span class="rtb-title">Test đường Cần Thơ</span>
+          <span class="rtb-tag">Bản đồ tương tác</span>
+        </div>
+        <p class="rtb-desc">Kiểm tra độ rành đường, chợ, trường học và các cây cầu nội ô Cần Thơ dành cho tài xế Citiship.</p>
+      </div>
+      <span class="rtb-cta">Làm test ngay ↗</span>
+    </a>
     <footer class="site-footer">
       <div class="footer-notice">
         ⚖️ <b>Lưu ý nội bộ:</b> Tài liệu lưu hành nội bộ của Công ty Citiship. Mọi chính sách chiết khấu, quy trình đi đơn và chế tài xử lý vi phạm do Ban Điều hành Citiship phê duyệt, có hiệu lực thi hành đối với tất cả Đối tác tài xế và có thể được điều chỉnh, cập nhật linh hoạt theo quyết định của Ban Lãnh đạo Công ty để phù hợp với tình hình vận hành thực tế.
@@ -1353,6 +1366,7 @@ function renderExamResult() {
                 : `Tiêu chuẩn đạt yêu cầu là đúng từ <b>85%</b> trở lên. Bạn đạt ${score}/${totalQ} câu (${percent}%). Vui lòng ôn lại các mục được nhắc bên dưới và bấm Làm lại test!`)}
         </p>
         <div class="result-actions">
+          ${isPassed ? `<a href="${ROAD_TEST_URL}" target="_blank" rel="noopener noreferrer" class="btn-result-road">🗺️ Làm tiếp Test đường Cần Thơ ↗</a>` : ''}
           <a href="#/" class="btn-result-home">🏠 Quay về Trang chủ</a>
           <a href="javascript:void(0)" onclick="retakeExam()" class="btn-result-retake">${isPassed ? '🔄 Làm lại bài test' : '⚡ Làm lại test'}</a>
         </div>
@@ -1365,6 +1379,7 @@ function renderExamResult() {
           ${reviewListHtml}
         </div>
         <div class="review-bottom-nav">
+          ${isPassed ? `<a href="${ROAD_TEST_URL}" target="_blank" rel="noopener noreferrer" class="btn-result-road">🗺️ Làm tiếp Test đường Cần Thơ ↗</a>` : ''}
           <a href="#/" class="btn-result-home">🏠 Quay về Trang chủ</a>
           <a href="javascript:void(0)" onclick="retakeExam()" class="btn-result-retake">⚡ Làm lại bài test</a>
         </div>

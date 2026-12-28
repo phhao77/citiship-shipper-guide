@@ -3106,3 +3106,149 @@ body.dark-mode .badge-exam-none {
     font-size: 0.65rem !important;
   }
 }
+
+/* Banner & nút chuyển tiếp Test đường Cần Thơ */
+.road-test-banner {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  text-decoration: none;
+  background: linear-gradient(135deg, #f0f7ff 0%, #ffffff 55%, #fff7ed 100%);
+  border: 1.5px solid rgba(10, 56, 113, 0.16);
+  box-shadow: 0 6px 20px -6px rgba(10, 56, 113, 0.12);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.road-test-banner:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 26px -6px rgba(245, 124, 0, 0.22);
+}
+.rtb-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #dbeafe, #eff6ff);
+  border: 1px solid #bfdbfe;
+}
+.rtb-content {
+  flex: 1;
+  min-width: 0;
+}
+.rtb-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.rtb-title {
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+.rtb-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #0369a1;
+  background: #e0f2fe;
+  border: 1px solid #bae6fd;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.rtb-desc {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.rtb-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, #f57c00, #ea580c);
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.28);
+}
+
+.btn-exam-road,
+.btn-result-road {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 10px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #0a3871, #1d4ed8);
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.btn-exam-road {
+  padding: 8px 14px;
+  font-size: 0.85rem;
+}
+.btn-result-road {
+  padding: 12px 18px;
+  font-size: 0.94rem;
+}
+.btn-exam-road:hover,
+.btn-result-road:hover {
+  transform: translateY(-1px);
+  opacity: 0.95;
+}
+
+body.dark-mode .road-test-banner {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 60%, rgba(245, 124, 0, 0.12) 100%);
+  border-color: #334155;
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.45);
+}
+body.dark-mode .road-test-banner:hover {
+  border-color: #f59e0b;
+}
+body.dark-mode .rtb-icon {
+  background: rgba(59, 130, 246, 0.18);
+  border-color: rgba(96, 165, 250, 0.35);
+}
+body.dark-mode .rtb-title {
+  color: #f8fafc;
+}
+body.dark-mode .rtb-desc {
+  color: #94a3b8;
+}
+body.dark-mode .rtb-tag {
+  background: rgba(56, 189, 248, 0.15);
+  border-color: rgba(56, 189, 248, 0.35);
+  color: #7dd3fc;
+}
+
+@media (max-width: 639px) {
+  .road-test-banner {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px;
+  }
+  .rtb-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 24px;
+  }
+  .rtb-cta {
+    width: 100%;
+    padding: 11px 16px;
+  }
+}

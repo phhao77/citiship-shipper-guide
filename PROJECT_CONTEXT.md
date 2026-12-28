@@ -225,3 +225,6 @@ Chỉ còn 2 mục chưa có nội dung thật: `lenh-telegram`, `ho-tro`.
   + **Sửa lệch nội dung gốc (`content.js`):** Bỏ chữ `(nghỉ việc)` ở Câu 1; sửa Câu 19 sang đúng cú pháp Nợ công `/nocong [số_tiền]k [mô_tả]`; đổi nhãn ôn tập Câu 23 sang `Mục 4` và Câu 40 sang `Mục 2`; tách rõ chế tài tạo đơn ảo vs treo đơn ở Câu 26; bỏ gợi ý lộ ở Câu 52.
   + **Cân bằng độ dài & đáp án nhiễu (`content.js`):** Viết lại toàn bộ đáp án sai thực tế, loại bỏ đáp án đùa/lộ liễu và cân bằng độ dài giữa 3 phương án (chống mẹo chọn câu dài nhất).
   + **Vá lỗi phiên thi & mẫu số điểm (`app.js`):** Reset `currentExamSession` & `currentExamAnswers` ngay sau khi nộp bài; siết regex `getExamTotalForItem` chỉ đọc mẫu `(ĐẬU|RỚT) TEST (x/y)` và đồng bộ `record.status` khi đăng nhập lại.
+- 2026-12-28: Gắn liên kết **Test đường Cần Thơ** (`https://chayshipcantho.com/test-duong/`):
+  + **Trang chủ (`app.js`, `style.css`):** Thêm thẻ banner ngang `.road-test-banner` nổi bật ngay dưới lưới 9 mục (3×3), hỗ trợ Dark Mode và mobile responsive.
+  + **Lộ trình Shipper Mới (`app.js`):** Thêm nút chuyển tiếp sang Test đường Cần Thơ ngay trong khung Chúc mừng ĐẬU bài test trên Trang chủ và trên trang Kết quả (`#/exam-result`).
