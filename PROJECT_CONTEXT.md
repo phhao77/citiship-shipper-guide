@@ -232,3 +232,4 @@ Chỉ còn 2 mục chưa có nội dung thật: `lenh-telegram`, `ho-tro`.
   + **Tìm kiếm nhanh nội quy (`app.js`, `style.css`):** Thanh tìm kiếm 1 dòng gọn gàng trên Trang chủ (hỗ trợ tiếng Việt có dấu & không dấu), tự ẩn lưới 9 thẻ khi đang tìm để không rối mắt.
   + **Cache-busting & Open Graph (`index.html`):** Thêm `?v=20261228` cho `style.css`, `content.js`, `app.js` và thẻ `meta description` + Open Graph để chia sẻ link qua Zalo/Telegram đẹp hơn.
   + **Mobile & Dark Mode (`style.css`, `app.js`):** Cho thẻ thứ 9 giãn đều 2 cột trên mobile (`max-width: 639px`), tăng độ tương phản nhãn vai trò trên topbar ở Dark Mode và bổ sung `escapeHtml` cho tên/SĐT trong phòng thi.
+- 2026-12-28: Sửa lỗi lệch nền đen + thẻ trắng khi đổi từ Dark Mode sang Light Mode trên điện thoại (`app.js`, `index.html`): đồng bộ class `dark-mode` trên cả `document.documentElement` và `document.body` trong `initTheme()` và `toggleTheme()`, đồng thời nâng cache-busting lên `?v=20261228-2`.

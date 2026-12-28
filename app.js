@@ -152,11 +152,9 @@ const THEME_KEY = 'citiship_theme';
 
 function initTheme() {
   const saved = localStorage.getItem(THEME_KEY);
-  if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-    document.body.classList.add('dark-mode');
-  } else {
-    document.body.classList.remove('dark-mode');
-  }
+  const shouldDark = saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.classList.toggle('dark-mode', shouldDark);
+  document.body.classList.toggle('dark-mode', shouldDark);
 }
 
 function isDarkMode() {
@@ -165,6 +163,7 @@ function isDarkMode() {
 
 function toggleTheme() {
   const isDark = document.body.classList.toggle('dark-mode');
+  document.documentElement.classList.toggle('dark-mode', isDark);
   localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
   renderUserPill();
 }
