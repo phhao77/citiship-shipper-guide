@@ -121,12 +121,12 @@ function getExamPassedFlag(item) {
 }
 
 function getExamTotalForItem(item) {
-  if (item && typeof item.exam_total === 'number' && item.exam_total > 0) return item.exam_total;
+  if (item && typeof item.exam_total === 'number' && item.exam_total >= 15) return item.exam_total;
   if (item && typeof item.status === 'string') {
-    const m = item.status.match(/(\d+)\s*\/\s*(\d+)/);
+    const m = item.status.match(/(?:ĐẬU|RỚT)\s+TEST\s*\(\s*\d+\s*\/\s*(\d+)\s*\)/i);
     if (m) {
-      const denom = parseInt(m[2], 10);
-      if (denom > 0) return denom;
+      const denom = parseInt(m[1], 10);
+      if (denom >= 15) return denom;
     }
   }
   return EXAM_SIZE;
@@ -317,6 +317,9 @@ async function handleLoginSubmit(e) {
         setLocalConfirmed(confirmed);
 
         // Đồng bộ điểm thi nếu đã có
+        if (record.status) {
+          user.status = record.status;
+        }
         if (record.exam_score !== undefined && record.exam_score !== null) {
           user.exam_score = record.exam_score;
           user.exam_status = record.exam_status;
@@ -984,16 +987,20 @@ function buildRandomizedExam(pool, size, redTarget, lastIds) {
     return true;
   };
 
-  // 1. Bảo đảm mỗi mục (category) đều có ít nhất 1 câu (ưu tiên câu chưa gặp ở lần trước)
+  // 1. Bảo đảm mỗi mục (category) đều có ít nhất 1 câu (luôn ưu tiên câu chưa gặp ở lần trước)
   const categories = shuffleArray([...new Set(pool.map(q => q.category))]);
   for (const cat of categories) {
-    const catNormal = orderFreshFirst(pool.filter(q => q.category === cat && !q.isRed));
-    const catRed = orderFreshFirst(pool.filter(q => q.category === cat && q.isRed));
-    const candidate = (normalCount < targetNormal && catNormal.length > 0)
-      ? catNormal[0]
-      : (redCount < targetRed && catRed.length > 0)
-        ? catRed[0]
-        : (catNormal[0] || catRed[0]);
+    const catPool = pool.filter(q => q.category === cat);
+    const freshNormal = shuffleArray(catPool.filter(q => !q.isRed && !seenSet.has(q.id)));
+    const freshRed = shuffleArray(catPool.filter(q => q.isRed && !seenSet.has(q.id)));
+    const seenNormal = shuffleArray(catPool.filter(q => !q.isRed && seenSet.has(q.id)));
+    const seenRed = shuffleArray(catPool.filter(q => q.isRed && seenSet.has(q.id)));
+
+    const candidate =
+      (normalCount < targetNormal && freshNormal[0]) ||
+      (redCount < targetRed && freshRed[0]) ||
+      (normalCount < targetNormal && seenNormal[0]) ||
+      (redCount < targetRed && seenRed[0]);
     if (candidate) addQuestion(candidate);
   }
 
@@ -1224,6 +1231,10 @@ async function handleExamSubmit(e) {
   user.exam_session = JSON.parse(JSON.stringify(questions)); // Lưu lại phiên câu hỏi và vị trí đáp án của phiên này
   user.exam_completed_at = new Date().toISOString();
   setUser(user);
+
+  // Reset phiên tạm để lần vào #/exam tiếp theo (kể cả từ Trang chủ) luôn bốc đề mới trống trơn
+  currentExamSession = null;
+  currentExamAnswers = {};
 
   // Đồng bộ kết quả lên máy chủ ngầm (không chờ mạng tránh treo nút nộp bài)
   if (user.phone) {

@@ -1375,11 +1375,11 @@ const EXAM_QUESTIONS = [
     id: 1,
     category: 'Mục 1: Chính sách & Chiết khấu',
     isRed: false,
-    question: 'Quy trình chuẩn để nhận lại đủ 100% tiền ký quỹ (500.000đ) khi chấm dứt hợp tác (nghỉ việc) là gì?',
+    question: 'Quy trình chuẩn để nhận lại đủ 100% tiền ký quỹ (500.000đ) khi chấm dứt hợp tác là gì?',
     options: [
       'A. Báo trước 1 tuần cho Quản lý, chạy tiếp trọn vẹn tuần kế tiếp theo bảng ca đã đăng ký và nộp đủ chiết khấu tuần cuối.',
-      'B. Nhắn tin xin nghỉ trước 1 ngày qua chat app và nộp tiền chiết khấu còn nợ.',
-      'C. Nghỉ việc bất kỳ lúc nào cũng được hoàn trả cọc ngay trong ngày.'
+      'B. Báo trước 3 ngày làm việc qua mục Chat trên App, bàn giao lại áo đồng phục sạch sẽ và thanh toán dứt điểm mọi khoản nợ công còn lại.',
+      'C. Chạy nốt hết các ngày còn lại trong tuần hiện tại theo lịch đã đăng ký, báo Tổng đài khóa tài khoản và gửi yêu cầu hoàn ký quỹ vào chiều Thứ 2.'
     ],
     answer: 0,
     explanation: 'Shipper cần báo trước 1 tuần, chạy trọn vẹn tuần tiếp theo theo bảng ca đã đăng ký và nộp đủ hóa đơn chiết khấu tuần cuối để được hoàn 100% ký quỹ.'
@@ -1388,27 +1388,27 @@ const EXAM_QUESTIONS = [
     id: 2,
     category: 'Mục 1: Chính sách & Chiết khấu',
     isRed: false,
-    question: '"Giờ chạy thực tế" trong tuần dùng để xét bậc % nộp về công ty được tính thế nào?',
+    question: '"Giờ chạy thực tế" trong tuần dùng để xét bậc % nộp về công ty được tính như thế nào?',
     options: [
-      'A. Là tổng số giờ bạn đăng ký trên app từ đầu tuần.',
-      'B. Là số giờ bạn ngồi bật app đợi đơn nhưng không di chuyển.',
-      'C. Là tổng giờ chạy trong tuần sau khi đã trừ đi các ca bị xóa do vi phạm quy định (như vào trễ quá 5p, ngoài nội ô quá 15p...).'
+      'A. Là toàn bộ số giờ bạn đã đăng ký trong bảng ca tuần từ trước 00:00 Thứ 2, bao gồm cả các ca có vào trễ hoặc xin đổi ca trong tuần.',
+      'B. Là tổng thời gian bạn mở ứng dụng và bật định vị GPS trong khu vực nội ô, kể cả các khoảng thời gian không phát sinh đơn hàng nào.',
+      'C. Là tổng giờ chạy trong tuần sau khi đã trừ đi các ca bị xóa do vi phạm quy định (vào trễ quá 5p, ngoài nội ô quá 15p...).'
     ],
     answer: 2,
-    explanation: 'Giờ chạy thực tế = tổng giờ trong tuần trừ đi các ca bị xóa do vi phạm quy định.'
+    explanation: 'Giờ chạy thực tế = tổng giờ chạy trong tuần trừ đi các ca bị xóa do vi phạm quy định; ca nào bị xóa thì mất trọn giờ của ca đó khi xét bậc %.'
   },
   {
     id: 3,
     category: 'Mục 1: Chính sách & Chiết khấu',
     isRed: false,
-    question: 'Hạn chót thanh toán % chiết khấu tuần về công ty là lúc nào?',
+    question: 'Hạn chót thanh toán % chiết khấu tuần về công ty và mức phạt khi nộp trễ là gì?',
     options: [
-      'A. Trước 24h00 Chủ nhật hàng tuần.',
-      'B. Trước 22h00 tối Thứ 2 (sau 22h00 phạt 20.000đ; từ Thứ 3 trở đi phạt 50.000đ/ngày trễ).',
-      'C. Bất kỳ lúc nào trong tháng khi có lương.'
+      'A. Trước 22h00 tối Chủ nhật hàng tuần; từ 00:00 Thứ 2 phạt 20.000đ/lần và từ Thứ 3 trở đi phạt 50.000đ/ngày trễ.',
+      'B. Trước 22h00 tối Thứ 2; từ 22h00-23h59 Thứ 2 phạt 20.000đ/lần và từ 00:00 Thứ 3 trở đi phạt 50.000đ/ngày trễ.',
+      'C. Trước 24h00 tối Thứ 2 hàng tuần; nộp trễ sang ngày Thứ 3 bị phạt 30.000đ/ngày và khóa nhận đơn Box Chung 1 ngày.'
     ],
     answer: 1,
-    explanation: 'Bảng chiết khấu gửi chiều Thứ 2, hạn chót thanh toán trước 22h00 tối Thứ 2.'
+    explanation: 'Chiều Thứ 2 hệ thống gửi bảng chiết khấu, hạn nộp trước 22h00 tối Thứ 2. Trễ từ 22h00-23h59 phạt 20.000đ/lần; từ 00:00 Thứ 3 trở đi phạt 50.000đ/ngày trễ.'
   },
   {
     id: 4,
@@ -1416,38 +1416,38 @@ const EXAM_QUESTIONS = [
     isRed: false,
     question: 'Khi bắt đầu ca, shipper bắt buộc phải thả vị trí ở đâu và nếu ở ngoài nội ô thì bị xử lý ra sao?',
     options: [
-      'A. Bắt buộc thả vị trí trong nội ô; nếu ở ngoài nội ô quá 15 phút không di chuyển vào thì sẽ bị Bot tự động kick khỏi ca.',
-      'B. Thả vị trí ở đâu cũng được, miễn trong địa bàn Cần Thơ.',
-      'C. Thả vị trí ở nhà rồi đợi khi nào nổ đơn mới chạy vào.'
+      'A. Bắt buộc thả vị trí trong nội ô; nếu ở ngoài nội ô quá 15 phút không di chuyển vào sẽ bị Bot tự động kick khỏi ca.',
+      'B. Được phép thả vị trí ở bất kỳ phường nào thuộc TP Cần Thơ; nếu ngoài nội ô quá 30 phút mới bị Bot nhắc nhở quay vào trung tâm.',
+      'C. Bắt buộc thả vị trí trong bán kính 2km tính từ văn phòng công ty; nếu vào ca ngoài bán kính này sẽ bị trừ 50% số giờ ca làm.'
     ],
     answer: 0,
-    explanation: 'Bắt buộc thả vị trí nội ô khi vào ca; ở ngoài nội ô quá 15 phút bot sẽ tự động kick khỏi ca.'
+    explanation: 'Bắt buộc thả vị trí trong nội ô khi vào ca; nếu vào ca ngoài nội ô quá 15 phút không di chuyển vào thì Bot tự động kick ra khỏi ca.'
   },
   {
     id: 5,
     category: 'Mục 2: Quy định & Nội quy',
     isRed: false,
-    question: 'Quy định về việc vào ca trễ và cách xin duyệt vào ca trễ hợp lệ là gì?',
+    question: 'Quy định về thời gian vào ca trễ tối đa và cách xin duyệt vào ca trễ hợp lệ là gì?',
     options: [
-      'A. Cho phép trễ tối đa 15 phút mà không cần báo trước.',
-      'B. Cứ vào trễ thoải mái, hệ thống sẽ tự động trừ giờ vào cuối tuần.',
-      'C. Cho phép trễ tối đa 5 phút. Nếu trễ hơn phải báo trước giờ ca bắt đầu cho Tổng đài; khi tới nơi chụp Timestamp kèm /vaoca [vị_trí] [tiền] và tag Tổng đài duyệt.'
+      'A. Cho phép trễ tối đa 15 phút mà không cần báo trước; nếu trễ hơn phải gửi lệnh /vaoca kèm ảnh Timestamp sau khi đã hoàn thành đơn đầu tiên trong ca.',
+      'B. Cho phép trễ tối đa 10 phút; khi tới nơi chỉ cần bấm Bắt đầu ca trên App và nhắn tin vào nhóm Anh Em Shipper báo lý do trễ để điều phối viên ghi nhận.',
+      'C. Cho phép trễ tối đa 5 phút; nếu trễ hơn phải báo trước giờ ca bắt đầu, tới nơi chụp Timestamp kèm /vaoca [vị_trí] [số_tiền] và tag Tổng đài duyệt.'
     ],
     answer: 2,
-    explanation: 'Cho phép trễ tối đa 5 phút; nếu trễ hơn phải báo trước giờ ca bắt đầu cho Tổng đài, tới nơi chụp ảnh Timestamp kèm cú pháp /vaoca [vị_trí] [tiền] và tag Tổng đài duyệt.'
+    explanation: 'Cho phép trễ tối đa 5 phút. Nếu biết trước sẽ trễ phải báo trước giờ ca bắt đầu cho Tổng đài; tới nơi chụp ảnh Timestamp kèm /vaoca [vị_trí] [số_tiền] và tag Tổng đài duyệt.'
   },
   {
     id: 6,
     category: 'Mục 2: Quy định & Nội quy',
     isRed: true,
-    question: 'Quy định chuẩn về việc mặc đồng phục và chở người khi chạy ca Citiship là gì?',
+    question: 'Quy định chuẩn về đồng phục, tác phong và chở người khi chạy ca Citiship là gì?',
     options: [
-      'A. Mặc áo khoác nào cũng được, được chở bạn bè chạy cùng cho vui.',
-      'B. Bắt buộc mặc áo Citiship, quần dài suốt ca, trang bị nón bảo hiểm phụ sạch sẽ cho khách; tuyệt đối KHÔNG chở bạn bè/người thân khi đang trong ca làm việc.',
-      'C. Chỉ cần mặc áo Citiship lúc chụp ảnh vào ca, sau đó cởi ra được.'
+      'A. Bắt buộc mặc áo Citiship lúc chụp selfie vào ca, sau đó trời nóng có thể khoác áo ngoài; được chở người thân theo cùng nếu đã có đủ 2 nón bảo hiểm.',
+      'B. Mặc áo Citiship, quần dài suốt ca, có nón bảo hiểm phụ sạch cho khách; tuyệt đối KHÔNG chở bạn bè/người thân trong ca (trừ khách đơn xe ôm).',
+      'C. Mặc áo Citiship và quần dài vào các ngày cao điểm Thứ 7, Chủ Nhật; các ngày thường được linh hoạt mặc quần lửng nếu đi giao đơn đồ ăn gần trong nội ô.'
     ],
     answer: 1,
-    explanation: 'Bắt buộc mặc áo Citiship, quần dài suốt ca, nón bảo hiểm phụ sạch sẽ cho khách; cấm chở người thân/bạn bè khi đang đi ca.'
+    explanation: 'Phải mặc áo Citiship và quần dài suốt ca, trang bị nón bảo hiểm phụ sạch sẽ cho khách; cấm chở bạn bè/người thân khi đi ca (trừ khách đơn xe ôm).'
   },
   {
     id: 7,
@@ -1455,25 +1455,25 @@ const EXAM_QUESTIONS = [
     isRed: true,
     question: 'Nếu chủ shop hoặc khách quen liên hệ nhờ bạn chạy đơn riêng ngoài app, bạn xử lý thế nào cho đúng quy định?',
     options: [
-      'A. Gửi thông tin đơn về cho Tổng đài để Tổng đài tạo đơn trên hệ thống và bắn lại đơn đó cho chính mình chạy.',
-      'B. Tự nhận chạy luôn để ăn trọn tiền ship không qua hệ thống.',
-      'C. Từ chối thẳng và không hỗ trợ khách.'
+      'A. Liên hệ Tổng đài gửi thông tin để tạo đơn trên hệ thống và bắn lại cho chính mình chạy.',
+      'B. Tự nhận đi giao trước cho kịp giờ khách hẹn, sau khi hoàn tất mới nhắn lại Tổng đài cập nhật bổ sung.',
+      'C. Vẫn được nhận giao riêng ngoài app nếu đơn phát sinh ngoài giờ cao điểm và khách tự chủ động gọi trước.'
     ],
     answer: 0,
-    explanation: 'Gửi thông tin về cho Tổng đài tạo đơn trên hệ thống và bắn lại cho chính mình chạy để hợp lệ và được bảo hiểm đơn hàng.'
+    explanation: 'Bắt buộc báo Tổng đài tạo đơn trên hệ thống và bắn lại cho chính mình chạy để hợp lệ, có doanh thu ghi nhận và được bảo vệ quyền lợi.'
   },
   {
     id: 8,
     category: 'Mục 3: Trung thực & Thái độ',
     isRed: true,
-    question: 'Đơn ship 16.000đ hoặc 18.000đ khách đưa tờ 20.000đ, shipper phải làm gì?',
+    question: 'Đơn ship 16.000đ hoặc 18.000đ khách đưa tờ 20.000đ, shipper phải xử lý số tiền thừa như thế nào?',
     options: [
-      'A. Tự ý bỏ túi 2.000đ - 4.000đ coi như tiền tip mặc định.',
-      'B. Luôn chủ động thối đủ tiền thừa cho khách; chỉ nhận khi khách chủ động nói cho/tip.',
-      'C. Báo khách không có tiền thối để khách tự cho.'
+      'A. Được phép làm tròn lên 20.000đ nếu khách không yêu cầu thối lại hoặc giao vào khung giờ mưa gió, cao điểm.',
+      'B. Luôn chủ động thối đủ tiền thừa cho khách; chỉ nhận khi khách chủ động nói cho hoặc tip.',
+      'C. Giữ lại số tiền lẻ đó rồi nhắn Tổng đài trừ thẳng vào tiền chiết khấu tuần của mình vào chiều Thứ 2.'
     ],
     answer: 1,
-    explanation: 'Luôn chủ động thối tiền thừa cho khách, không tự ý làm tròn tiền tip.'
+    explanation: 'Luôn chủ động thối đúng và đủ tiền thừa cho khách (16k, 18k không tự ý làm tròn 20k); chỉ nhận khi khách chủ động nói cho/tip.'
   },
   {
     id: 9,
@@ -1481,12 +1481,12 @@ const EXAM_QUESTIONS = [
     isRed: false,
     question: 'Nếu bạn đứng đợi đơn tại 1 vị trí quá 15 - 20 phút mà không có đơn, bạn phải làm gì?',
     options: [
-      'A. Tiếp tục đứng yên đó bấm điện thoại đến hết ca để ăn trọn giờ.',
-      'B. Tự ý tắt mạng đi uống cà phê.',
-      'C. Chủ động di chuyển vào khu vực trung tâm hoặc các điểm nóng để đón đơn, giật box chung (nghiêm cấm đứng xa treo giờ).'
+      'A. Tiếp tục đứng nguyên vị trí đó thêm 30 phút và bấm lại Báo vị trí mỗi 10 phút để hệ thống ghi nhận đang trực ca.',
+      'B. Chủ động dùng lệnh /vt off để tạm nghỉ giữa ca trong 1 tiếng, đến khi hết vắng đơn thì nhắn Tổng đài xin mở lại.',
+      'C. Chủ động di chuyển vào khu vực trung tâm để đón đơn hoặc mở Box Chung giật đơn, nghiêm cấm đứng xa treo giờ.'
     ],
     answer: 2,
-    explanation: 'Đợi quá 15-20p không có đơn phải chủ động di chuyển vào trung tâm đón đơn hoặc giật box chung, nghiêm cấm đứng xa treo giờ.'
+    explanation: 'Đợi quá 15-20 phút không có đơn phải chủ động di chuyển vào trung tâm để đón đơn hoặc mở Box Chung giật đơn; nghiêm cấm đứng xa treo giờ.'
   },
   {
     id: 10,
@@ -1494,38 +1494,38 @@ const EXAM_QUESTIONS = [
     isRed: true,
     question: 'Đối với Đơn mua hộ thức ăn/uống, việc bắt buộc phải làm TRƯỚC KHI BỎ TIỀN MUA là gì?',
     options: [
-      'A. Bắt buộc gọi khách xác nhận chi tiết món ăn (số lượng, ghi chú, giá tiền) và địa chỉ nhận hàng (nếu không gọi trước, rủi ro tự chịu 100%).',
-      'B. Mua luôn cho nhanh rồi mang tới gọi khách sau.',
-      'C. Nhắn tin qua Zalo đợi khách trả lời rồi mới mua.'
+      'A. Gọi khách xác nhận chi tiết món ăn (tên món, số lượng, ghi chú) và địa chỉ giao hàng, sau đó chụp lưu log cuộc gọi.',
+      'B. Đặt quán làm món trước cho nhanh rồi trên đường chờ quán làm mới gọi điện hoặc nhắn tin chốt lại địa chỉ với khách.',
+      'C. Nếu đơn đã có ghi chú đầy đủ món và địa chỉ rõ ràng thì cứ thanh toán mua trước rồi mới gọi báo khách sắp giao tới.'
     ],
     answer: 0,
-    explanation: 'Bắt buộc gọi khách chốt món ăn & địa chỉ trước khi mua. Không gọi trước sẽ không được công ty hỗ trợ bồi hoàn nếu bị boom hàng.'
+    explanation: 'Bắt buộc gọi khách chốt đủ món ăn và địa chỉ giao trước khi bỏ tiền mua hàng (chụp log cuộc gọi). Không gọi trước sẽ bị từ chối hỗ trợ 100% nếu boom hàng.'
   },
   {
     id: 11,
     category: 'Mục 4: Quy trình xử lý đơn',
     isRed: true,
-    question: 'Với đơn nhận hàng từ shop mang giao cho khách, bắt buộc phải gọi khách vào thời điểm nào?',
+    question: 'Với đơn nhận hàng từ shop mang giao cho khách, shipper bắt buộc phải gọi khách vào thời điểm nào?',
     options: [
-      'A. Chỉ gọi 1 lần khi đã đứng trước cửa nhà khách.',
-      'B. Gọi khách xác nhận địa chỉ và tiền thu hộ TRƯỚC KHI RỜI SHOP/QUÁN (chụp ảnh nhật ký cuộc gọi gửi kèm đơn).',
-      'C. Không cần gọi nếu đơn có ghi chú rõ địa chỉ.'
+      'A. Gọi xác nhận ngay khi còn cách nhà khách khoảng 500m để khách chuẩn bị sẵn tiền mặt và xuống nhận gói hàng.',
+      'B. Gọi khách xác nhận địa chỉ và tiền thu hộ TRƯỚC KHI RỜI SHOP/QUÁN (kèm chụp ảnh nhật ký cuộc gọi gửi lên đơn).',
+      'C. Chỉ cần gọi cho người gửi kiểm tra gói hàng khi nhận; người nhận chỉ bắt buộc gọi nếu trên đơn ghi thu hộ trên 500.000đ.'
     ],
     answer: 1,
-    explanation: 'Bắt buộc gọi khách xác nhận địa chỉ và tiền thu hộ trước khi rời shop để tránh bị boom hàng hoặc giao sai.'
+    explanation: 'Bắt buộc gọi người nhận xác nhận địa chỉ và số tiền thu hộ trước khi rời shop, đồng thời chụp ảnh log cuộc gọi gửi kèm đơn.'
   },
   {
     id: 12,
     category: 'Mục 4: Quy trình xử lý đơn',
     isRed: true,
-    question: 'Nếu gặp đơn hàng khách nhờ shipper chuyển khoản hoặc nạp tiền qua trước rồi đến nơi khách đưa lại tiền mặt, shipper xử lý thế nào?',
+    question: 'Nếu gặp đơn hàng khách nhờ shipper chuyển khoản hoặc nạp tiền trước vào ví điện tử rồi hứa trả mặt sau, bạn xử lý thế nào?',
     options: [
-      'A. Tự ý chuyển khoản ngay theo lời khách để đi đơn cho nhanh.',
-      'B. Cứ nhận đơn rồi đến nơi mới tính tiếp.',
-      'C. Tuyệt đối KHÔNG nạp tiền/chuyển khoản trước vì là lừa đảo 100%, đồng thời báo ngay cho Tổng đài để được hỗ trợ.'
+      'A. Kiểm tra kỹ số điện thoại và thông tin cá nhân của khách, chỉ nạp tối đa dưới 200.000đ nếu khách gửi ảnh căn cước.',
+      'B. Vẫn tiếp nhận đơn nhưng yêu cầu khách gọi video call xác minh địa chỉ nhà cụ thể trước khi thực hiện chuyển khoản.',
+      'C. Tuyệt đối KHÔNG nạp tiền hay chuyển khoản trước vì là lừa đảo 100%, đồng thời tag ngay Tổng đài để được hỗ trợ.'
     ],
     answer: 2,
-    explanation: 'Nhờ chuyển khoản/nạp tiền trước là thủ đoạn lừa đảo 100%, tuyệt đối không làm theo và phải báo ngay Tổng đài.'
+    explanation: 'Nhờ nạp tiền vào ví điện tử (Momo, ZaloPay...) hoặc chuyển khoản trước hứa trả sau là thủ đoạn lừa đảo 100%; tuyệt đối không làm theo và báo ngay Tổng đài.'
   },
   {
     id: 13,
@@ -1533,64 +1533,64 @@ const EXAM_QUESTIONS = [
     isRed: false,
     question: 'Đến điểm lấy hàng, nếu shop/quán nhờ bạn giao thêm 1 đơn phát sinh ngoài app, bạn xử lý thế nào?',
     options: [
-      'A. Báo ngay về Tổng đài kiểm tra xem đã có tài xế khác nhận đơn chưa trước khi lấy (tránh lấy mất đơn của đồng đội).',
-      'B. Nhận cầm đi luôn rồi tự thu tiền của khách.',
-      'C. Cầm đơn đi giao rồi nhắn tổng đài sau khi giao xong.'
+      'A. Báo ngay về Tổng đài kiểm tra xem đơn đó đã có tài xế nào qua nhận chưa trước khi lấy đi giao.',
+      'B. Nhận cầm đi giao luôn cho khách kịp giờ, rồi trên đường đi mới nhắn vào Chat báo Tổng đài bổ sung đơn.',
+      'C. Chụp ảnh gói hàng bằng Timestamp gửi vào nhóm Anh Em Shipper hỏi xem có ai đang tới lấy không rồi mới đi.'
     ],
     answer: 0,
-    explanation: 'Phải báo Tổng đài kiểm tra xem có tài xế khác nhận đơn đó chưa trước khi lấy để tránh tranh chấp.'
+    explanation: 'Bắt buộc báo ngay về Tổng đài kiểm tra xem đã có shipper khác nhận đơn chưa trước khi lấy, tránh tình trạng lấy mất đơn của đồng đội.'
   },
   {
     id: 14,
     category: 'Mục 5: Hướng dẫn thao tác app',
     isRed: false,
-    question: 'Khi hệ thống phân bổ đơn tới máy hoặc vừa giật đơn box chung, bạn phải bấm nút "NHẬN ĐƠN" trong bao lâu?',
+    question: 'Khi hệ thống phân bổ đơn tới máy hoặc vừa giật đơn Box Chung, bạn phải bấm nút "NHẬN ĐƠN" trong bao lâu?',
     options: [
-      'A. Lúc nào bấm cũng được, miễn trong ca.',
-      'B. Phải bấm trong vòng 5 - 7 phút; quá thời gian này hệ thống tự động back đơn điều phối người khác và không giải quyết lại.',
-      'C. Đợi đến nơi lấy hàng rồi mới bấm nhận đơn.'
+      'A. Trong vòng 10 - 15 phút; quá hạn này hệ thống chỉ gửi thông báo nhắc nhở lần đầu trước khi thu hồi đơn.',
+      'B. Trong vòng 5 - 7 phút; quá thời gian này hệ thống tự động back đơn điều phối cho người khác và không giải quyết lại.',
+      'C. Trong vòng 2 - 3 phút; nếu quá thời gian bạn vẫn có thể nhắn Tổng đài yêu cầu bắn lại đúng đơn đó cho mình.'
     ],
     answer: 1,
-    explanation: 'Phải bấm nhận đơn trong vòng 5-7 phút, quá thời gian hệ thống tự động thu hồi đơn giao cho tài xế khác.'
+    explanation: 'Phải bấm NHẬN ĐƠN liền trong vòng 5 - 7 phút; quá thời gian hệ thống tự động back đơn giao cho bạn khác và Tổng đài không giải quyết lại.'
   },
   {
     id: 15,
     category: 'Mục 5: Hướng dẫn thao tác app',
     isRed: false,
-    question: 'Trách nhiệm kiểm tra tin nhắn của shipper trong ca làm việc là gì?',
+    question: 'Trách nhiệm kiểm tra tin nhắn trong suốt ca làm việc của shipper được quy định như thế nào?',
     options: [
-      'A. Chỉ cần kiểm tra tin nhắn khi hết ca.',
-      'B. Thường xuyên vào mục Chat trên app để kịp thời tiếp nhận các thông tin, điều phối và chỉ đạo khẩn từ Tổng đài.',
-      'C. Tắt hết thông báo để tập trung lái xe.'
+      'A. Chỉ cần kiểm tra mục Chat khi vừa vào ca, giữa ca nghỉ trưa và trước lúc kết thúc ca để tránh mất tập trung.',
+      'B. Thường xuyên kiểm tra mục Chat trên app để kịp thời tiếp nhận thông tin, điều phối và chỉ đạo khẩn từ Tổng đài.',
+      'C. Chỉ bắt buộc mở mục Chat khi đơn hàng đang giao bị khách hủy hoặc khi không liên lạc được với người nhận.'
     ],
     answer: 1,
-    explanation: 'Shipper phải thường xuyên kiểm tra mục Chat trên app để kịp thời tiếp nhận điều phối từ Tổng đài.'
+    explanation: 'Trong suốt ca làm việc, shipper bắt buộc thường xuyên kiểm tra mục Chat trên app và thông báo để kịp thời tiếp nhận điều phối khẩn từ Tổng đài.'
   },
   {
     id: 16,
     category: 'Mục 6: Tiện ích tài khoản',
     isRed: false,
-    question: 'Hạn đăng ký ca làm việc tuần tới là khi nào và yêu cầu tối thiểu là bao nhiêu tiếng/tuần?',
+    question: 'Hạn đăng ký ca làm việc tuần tới là khi nào và yêu cầu tối thiểu bao nhiêu giờ/tuần?',
     options: [
-      'A. Đăng ký vào Thứ 2 và tối thiểu 20 tiếng.',
-      'B. Đăng ký bất kỳ lúc nào, không giới hạn số giờ.',
-      'C. Đăng ký vào Thứ 7 & Chủ Nhật (đóng lúc 00:00 Thứ 2) và bắt buộc tối thiểu 30 tiếng/tuần.'
+      'A. Đăng ký từ Thứ 6 đến hết sáng Thứ 2 (đóng lúc 12:00 Thứ 2) và yêu cầu tối thiểu 30 giờ/tuần.',
+      'B. Đăng ký vào Thứ 7 & Chủ Nhật (đóng lúc 00:00 Chủ Nhật) và yêu cầu tối thiểu 25 giờ/tuần.',
+      'C. Đăng ký vào Thứ 7 & Chủ Nhật (đóng lúc 00:00 Thứ 2) và yêu cầu tối thiểu 30 giờ/tuần.'
     ],
     answer: 2,
-    explanation: 'Hạn chót đăng ký ca vào Thứ 7 & Chủ Nhật (đóng lúc 00:00 Thứ 2) và yêu cầu tối thiểu 30 tiếng/tuần.'
+    explanation: 'Hạn đăng ký ca tuần tới vào Thứ 7 & Chủ Nhật (hệ thống tự động khóa lúc 00:00 Thứ 2) và bắt buộc tối thiểu 30 giờ/tuần.'
   },
   {
     id: 17,
     category: 'Mục 6: Tiện ích tài khoản',
     isRed: false,
-    question: 'Khi đi giao đơn hàng thuộc diện "Công nợ" (công ty nợ shipper), shipper xử lý việc thu tiền ship thế nào cho đúng?',
+    question: 'Khi đi giao đơn hàng thuộc diện "Công nợ" (công ty nợ shipper), shipper xử lý việc thu tiền ship thế nào?',
     options: [
-      'A. Tuyệt đối KHÔNG THU tiền ship của khách; công ty sẽ cộng tiền ship này vào bảng đối soát nộp Thứ 2.',
-      'B. Thu tiền ship của khách rồi đem nộp lại công ty.',
-      'C. Thu 50% tiền ship của khách để trừ hao xăng xe.'
+      'A. Tuyệt đối không thu tiền ship của khách; giao xong báo công nợ để công ty hoàn lại vào kỳ đối soát Thứ 2.',
+      'B. Thu tiền ship của khách trước như bình thường rồi cuối tuần nộp lại cho công ty khi đối soát bảng chiết khấu.',
+      'C. Hỏi lại khách xem shop đã thanh toán phí trước chưa, nếu khách chưa biết thì tạm thu 50% tiền ship rồi báo sau.'
     ],
     answer: 0,
-    explanation: 'Đơn công nợ tuyệt đối KHÔNG thu tiền ship của khách, công ty sẽ đối soát cộng lại vào bảng thanh toán Thứ 2.'
+    explanation: 'Với đơn công nợ, tuyệt đối không thu tiền ship của khách; giao xong gõ /congno hoặc tạo yêu cầu trên app để công ty hoàn lại vào Thứ 2.'
   },
   {
     id: 18,
@@ -1599,50 +1599,50 @@ const EXAM_QUESTIONS = [
     question: 'Khi hết giờ làm việc và đã hoàn tất hết mọi đơn hàng, lệnh shipper dùng để kết thúc ca là gì?',
     options: [
       'A. /vt off',
-      'B. /reset',
+      'B. /hetca',
       'C. /thongke'
     ],
     answer: 0,
-    explanation: 'Khi hết giờ làm việc và đã hoàn tất hết đơn, shipper chỉ dùng lệnh /vt off để kết thúc ca.'
+    explanation: 'Khi hết giờ và hoàn tất mọi đơn, shipper dùng lệnh /vt off để báo kết thúc ca. Lệnh /hetca chỉ dành riêng cho Tổng đài.'
   },
   {
     id: 19,
     category: 'Mục 7: Bảng lệnh hệ thống',
     isRed: false,
-    question: 'Lệnh nào sau đây dùng để báo phí công nợ phát sinh lên hệ thống?',
+    question: 'Lệnh nào sau đây dùng để báo số tiền shipper nợ công ty (Nợ công), ví dụ do phạt vi phạm hoặc nộp trễ?',
     options: [
-      'A. /congno [số tiền]k [mô tả]',
-      'B. /nocong',
-      'C. /phi [số tiền]'
+      'A. /nocong [số_tiền]k [mô_tả]',
+      'B. /congno [số_tiền]k [mô_tả]',
+      'C. /phi [số_tiền]k [mô_tả]'
     ],
     answer: 0,
-    explanation: 'Cú pháp chuẩn để báo phí công nợ phát sinh lên hệ thống là: /congno [số tiền]k [mô tả] (Ví dụ: /congno 30k gửi xe, /congno 50k phí bù...).'
+    explanation: 'Cú pháp báo Nợ công (tiền shipper nợ công ty) là /nocong [số_tiền]k [mô_tả] (ví dụ: /nocong 50k quen trang bi). Còn /congno dùng báo hoàn tất đơn công nợ.'
   },
   {
     id: 20,
     category: 'Mục 8: Hỗ trợ & Giải đáp',
     isRed: false,
-    question: 'Khung giờ hoạt động và kênh liên hệ chính thức để được hỗ trợ sự cố, khiếu nại cước phí là gì?',
+    question: 'Kênh liên hệ hỗ trợ chính thức và khung giờ hoạt động để giải quyết sự cố, khiếu nại cước phí là gì?',
     options: [
-      'A. Chỉ hỗ trợ vào giờ hành chính các ngày trong tuần.',
-      'B. Mục Chat trực tiếp trên App Citiship hoạt động từ 7h00 đến 22h00 hàng ngày.',
-      'C. Gọi điện trực tiếp cho Giám đốc bất cứ lúc nào.'
+      'A. Mục Chat trực tiếp trên App Citiship, hoạt động từ 6h00 đến 23h00 tất cả các ngày trừ Chủ Nhật.',
+      'B. Mục Chat trực tiếp trên App Citiship, hoạt động từ 7h00 đến 22h00 hàng ngày.',
+      'C. Nhóm Anh Em Shipper trên Telegram, hoạt động từ 7h00 đến 21h00 các ngày trong tuần.'
     ],
     answer: 1,
-    explanation: 'Mục Chat trên App Citiship hoạt động từ 7h00 đến 22h00 hàng ngày là kênh hỗ trợ chính thức tiếp nhận giải quyết sự cố và khiếu nại.'
+    explanation: 'Mục Chat trên App Citiship hoạt động từ 7h00 đến 22h00 hàng ngày là kênh hỗ trợ chính thức tiếp nhận giải quyết sự cố, khiếu nại và cước phí.'
   },
   {
     id: 21,
     category: 'Mục 8: Hỗ trợ & Giải đáp',
     isRed: false,
-    question: 'Khi phát sinh vi phạm quy chế hoặc bị phạt tiền/xóa ca, shipper có quyền làm gì?',
+    question: 'Khi cho rằng mình bị phạt sai hoặc xóa ca oan, shipper có quyền thực hiện quy trình nào?',
     options: [
-      'A. Bắt buộc im lặng chấp nhận mọi quyết định mà không được thắc mắc.',
-      'B. Đăng bài lên mạng xã hội để tranh cãi.',
-      'C. Gửi khiếu nại qua mục Chat trên App kèm bằng chứng đối soát; Tổng đài tiếp nhận và phản hồi giải quyết minh bạch trong vòng 24h - 48h.'
+      'A. Gửi khiếu nại qua mục Chat trên App kèm bằng chứng đối soát; Tổng đài kiểm tra và phản hồi trong 24h - 48h.',
+      'B. Nhắn thẳng vào Kênh Thông Báo Tổng yêu cầu hủy phạt ngay lập tức; công ty bắt buộc hoàn tiền trong vòng 4 giờ.',
+      'C. Chờ đến kỳ nộp chiết khấu chiều Thứ 2 rồi tự trừ số tiền bị phạt ra khỏi khoản phải chuyển khoản cho công ty.'
     ],
-    answer: 2,
-    explanation: 'Shipper có quyền gửi giải trình khiếu nại qua Chat App kèm mã đơn/ngày ca và hình ảnh đối soát; Tổng đài xử lý trong 24h - 48h.'
+    answer: 0,
+    explanation: 'Shipper gửi khiếu nại qua Chat trên App kèm mã đơn, ngày/ca và bằng chứng đối soát; Tổng đài phản hồi trong 24h - 48h và hoàn trả 100% nợ công nếu lỗi khách quan.'
   },
   {
     id: 22,
@@ -1650,25 +1650,25 @@ const EXAM_QUESTIONS = [
     isRed: false,
     question: 'Khi gặp sự cố đơn hàng bị "boom" (khách không nhận, gọi không nghe máy), shipper phải xử lý thế nào?',
     options: [
-      'A. Tự ý hủy đơn rồi mang hàng về nhà ăn hoặc bán lại.',
-      'B. Lập tức dừng xử lý, chụp nhật ký cuộc gọi và tag ngay @citiship_cantho để Tổng đài điều phối hỗ trợ theo quy trình.',
-      'C. Đứng trước cửa nhà khách chửi bới làm phiền hàng xóm.'
+      'A. Gọi lại liên tục thêm 15 phút nữa, nếu vẫn không nghe máy thì tự bấm hủy đơn và hoàn tất ca làm việc bình thường.',
+      'B. Dừng xử lý, chụp ảnh nhật ký cuộc gọi xác nhận và tag ngay @citiship_cantho để Tổng đài hướng dẫn xử lý.',
+      'C. Giao gói hàng tạm cho người quen hoặc bảo vệ gần đó giữ giùm rồi ghi chú lên app để khách tự ra lấy sau.'
     ],
     answer: 1,
-    explanation: 'Khi bị boom hàng phải dừng xử lý, chụp log gọi xác nhận và tag ngay Tổng đài để được hướng dẫn quy trình bồi hoàn.'
+    explanation: 'Khi bị boom hàng phải dừng xử lý ngay, chụp nhật ký cuộc gọi xác nhận và tag @citiship_cantho để Tổng đài hỗ trợ phương án giải quyết.'
   },
   {
     id: 23,
-    category: 'Mục 3: Trung thực & Thái độ',
+    category: 'Mục 4: Quy trình xử lý đơn',
     isRed: true,
-    question: 'Khi khách hàng hoặc người nhận thông báo đã chuyển khoản thanh toán và gửi ảnh chụp màn hình bill thành công, shipper xử lý thế nào?',
+    question: 'Khi khách báo đã chuyển khoản thanh toán và gửi ảnh chụp bill thành công, shipper xử lý thế nào?',
     options: [
-      'A. Nhìn ảnh chụp bill thấy đúng số tiền và tên tài khoản là tin tưởng giao hàng ngay.',
-      'B. Bắt buộc kiểm tra biến động số dư thực tế trong tài khoản (hoặc xác nhận tiền đã vào tài khoản), tuyệt đối không tin ảnh chụp bill vì có thể làm giả.',
-      'C. Nhờ người nhận ký tên vào tờ giấy biên nhận rồi bàn giao hàng.'
+      'A. Đối chiếu đúng họ tên, số tiền và mã giao dịch trên ảnh bill sắc nét là đủ căn cứ bàn giao gói hàng cho khách.',
+      'B. Bắt buộc kiểm tra biến động số dư thực tế (tiền đã vào tài khoản), tuyệt đối không tin ảnh chụp bill chuyển khoản.',
+      'C. Chỉ cần chụp lại ảnh bill đó bằng Timestamp Camera gửi lên app làm bằng chứng là có thể yên tâm giao hàng.'
     ],
     answer: 1,
-    explanation: 'Quy Tắc Đỏ cốt lõi: Tuyệt đối không tin ảnh chụp bill chuyển khoản; phải kiểm tra biến động số dư tài khoản ngân hàng thực tế.'
+    explanation: 'Quy Tắc Đỏ chống lừa đảo (Mục 4): Tuyệt đối không tin ảnh chụp bill chuyển khoản vì có thể làm giả; phải kiểm tra biến động số dư thực nhận.'
   },
   {
     id: 24,
@@ -1676,65 +1676,65 @@ const EXAM_QUESTIONS = [
     isRed: true,
     question: 'Hành vi cho người khác mượn tài khoản hoặc nhận ca chạy chui hộ người khác sẽ bị xử lý như thế nào?',
     options: [
-      'A. Chỉ bị nhắc nhở nội bộ và phạt 50.000đ nợ công.',
-      'B. Chấm dứt hợp tác ngay lập tức, truy thu nợ công bằng toàn bộ phí ship tuần và chuyển cơ quan chức năng nếu có dấu hiệu vi phạm pháp luật.',
-      'C. Bị tạm khóa tài khoản trong vòng 24 giờ.'
+      'A. Tạm khóa tài khoản 1 tuần, phạt cảnh cáo 200.000đ nợ công và bắt buộc làm lại bài test kiến thức trước khi mở lại.',
+      'B. Chấm dứt hợp tác ngay, ghi nợ công toàn bộ phí ship tuần và chuyển cơ quan chức năng nếu có dấu hiệu vi phạm pháp luật.',
+      'C. Xóa toàn bộ giờ chạy trong tuần đó, thu hồi tiền thưởng cao điểm và chuyển tài xế sang diện thử việc thêm 1 tuần.'
     ],
     answer: 1,
-    explanation: 'Quy Tắc Đỏ: Nghiêm cấm chạy chui hoặc cho mượn tài khoản; vi phạm sẽ bị chấm dứt hợp tác ngay và xử lý theo quy định.'
+    explanation: 'Quy Tắc Đỏ: Cho mượn tài khoản chạy chui sẽ bị chấm dứt hợp tác ngay lập tức, ghi nợ công toàn bộ phí ship tuần và chuyển cơ quan chức năng nếu vi phạm pháp luật.'
   },
   {
     id: 25,
     category: 'Mục 2: Quy định & Nội quy',
     isRed: true,
-    question: 'Lý do bắt buộc 100% đơn hàng phải chụp ảnh hàng hóa và biên nhận bằng app Timestamp Camera là gì?',
+    question: 'Vì sao 100% đơn hàng bắt buộc phải chụp ảnh hàng hóa và biên nhận bằng app Timestamp Camera?',
     options: [
-      'A. Chụp để lưu làm kỷ niệm cá nhân của chuyến xe.',
-      'B. Là bằng chứng xác thực duy nhất minh oan và bảo vệ shipper khi có khiếu nại thiếu hàng, đổi hàng hoặc quán giao sai món.',
-      'C. Chụp bằng camera thường cũng có giá trị pháp lý tương đương.'
+      'A. Vì chỉ ảnh Timestamp hiện rõ ngày giờ và vị trí mới là bằng chứng duy nhất minh oan khi có khiếu nại thiếu hoặc sai hàng.',
+      'B. Vì app Citiship tự động chặn không cho tải ảnh chụp từ camera thường hoặc camera Telegram lên phần bằng chứng đơn.',
+      'C. Vì ảnh Timestamp giúp hệ thống tự động tính quãng đường di chuyển chính xác hơn để cộng thêm tiền thưởng cao điểm.'
     ],
-    answer: 1,
-    explanation: 'Quy Tắc Đỏ: Ảnh Timestamp tại shop/quán là căn cứ duy nhất minh oan cho shipper khi phát sinh tranh chấp hoặc khiếu nại.'
+    answer: 0,
+    explanation: 'Quy Tắc Đỏ: 100% đơn phải chụp bằng Timestamp Camera rõ ngày giờ, vị trí — đây là bằng chứng duy nhất minh oan cho shipper khi có khiếu nại thiếu/sai hàng.'
   },
   {
     id: 26,
     category: 'Mục 3: Trung thực & Thái độ',
     isRed: true,
-    question: 'Hành vi tự tạo đơn ảo hoặc cố tình đứng xa khu vực chỉ định để "treo giờ" ăn ca bị xử lý ra sao?',
+    question: 'Theo Mục 3, chế tài đối với hành vi TẠO ĐƠN ẢO và hành vi TREO ĐƠN (ngâm đơn) khác nhau như thế nào?',
     options: [
-      'A. Bị cảnh cáo và chỉ được tính 50% số giờ của ca làm việc đó.',
-      'B. Coi là gian lận có chủ ý, lập tức bị xóa toàn bộ ca làm việc đó và xem xét chấm dứt hợp tác nếu tái phạm.',
-      'C. Không bị xử lý nếu cuối ca vẫn đủ điều kiện đóng ca.'
+      'A. Tạo đơn ảo bị xóa giờ toàn bộ ca và cảnh cáo; treo đơn quá 30 phút bị ngưng hợp tác vĩnh viễn ngay từ lần đầu tiên.',
+      'B. Tạo đơn ảo bị ngưng hợp tác ngay lập tức; treo đơn (ngâm đơn) lần đầu xóa giờ toàn bộ ca làm, tái diễn ngừng hợp tác ngay.',
+      'C. Cả hai hành vi đều bị phạt cộng thêm 4% chiết khấu ở lần đầu tiên và chỉ chấm dứt hợp tác nếu lặp lại đến lần thứ ba.'
     ],
     answer: 1,
-    explanation: 'Quy Tắc Đỏ: Tạo đơn ảo hoặc treo giờ ăn ca là hành vi gian lận nghiêm trọng, sẽ bị xóa ca ngay và xử lý kỷ luật chấm dứt hợp tác.'
+    explanation: 'Quy Tắc Đỏ (Mục 3): Tạo đơn ảo bị ngưng hợp tác ngay lập tức; treo đơn (ngâm đơn) lần đầu xóa giờ toàn bộ ca làm và tái diễn sẽ ngừng hợp tác ngay.'
   },
   // --- Mục 1: Chính sách & Chiết khấu (+4 câu Thường: ID 27..30) ---
   {
     id: 27,
     category: 'Mục 1: Chính sách & Chiết khấu',
     isRed: false,
-    question: 'Trong tuần đầu tiên (thử việc), mức chiết khấu và quyền tham gia Box Chung của shipper được áp dụng như thế nào?',
+    question: 'Trong tuần đầu tiên (thử việc), mức chiết khấu và quyền tham gia Box Chung của shipper được áp dụng ra sao?',
     options: [
       'A. Nộp cố định 25% chiết khấu (giữ 75%), chưa tính theo mốc giờ và không tham gia giật đơn Box Chung.',
-      'B. Nộp cố định 20% chiết khấu và được ưu tiên giật đơn Box Chung trước người cũ.',
-      'C. Được miễn 100% chiết khấu trong tuần đầu tiên để làm quen công việc.'
+      'B. Nộp cố định 24% chiết khấu (mốc 30 giờ tối thiểu), được giật Box Chung nhưng không xét thưởng tỷ lệ.',
+      'C. Được tính ngay theo bảng mốc giờ thực tế và miễn phạt nếu tỷ lệ hoàn thành Box Chung dưới 10%.'
     ],
     answer: 0,
-    explanation: 'Tuần đầu thử việc nộp cố định 25% chiết khấu (giữ 75% phí ship), chưa áp dụng bảng mốc giờ và không tham gia giật đơn Box Chung.'
+    explanation: 'Tuần đầu thử việc nộp cố định 25% chiết khấu (giữ 75% phí ship), chưa tính theo mốc giờ và không tham gia giật đơn Box Chung.'
   },
   {
     id: 28,
     category: 'Mục 1: Chính sách & Chiết khấu',
     isRed: false,
-    question: 'Theo quy tắc mốc giờ trung gian, nếu trong tuần shipper chạy thực tế 45 giờ (nằm giữa mốc 40h = 22% và 50h = 21%) thì tính % nộp thế nào?',
+    question: 'Theo quy tắc mốc giờ trung gian, chạy thực tế 45 giờ (giữa mốc 40h = 22% và 50h = 21%) thì tính % nộp thế nào?',
     options: [
-      'A. Được làm tròn lên mốc 50 giờ (21%).',
+      'A. Được làm tròn lên mốc cao hơn là 50 giờ (21%).',
       'B. Tính theo mốc thấp hơn liền kề là 40 giờ (22%).',
-      'C. Lấy trung bình cộng hai mốc là 21,5%.'
+      'C. Lấy mức trung bình giữa hai mốc là 21,5%.'
     ],
     answer: 1,
-    explanation: 'Số giờ chạy thực tế nằm giữa 2 mốc chưa đạt tới mốc kế tiếp sẽ tính theo mốc thấp hơn liền kề (45h tính theo mốc 40h = 22%).'
+    explanation: 'Nếu số giờ thực tế nằm giữa 2 mốc (chưa đạt mốc kế tiếp), hệ thống tính theo mốc thấp hơn liền kề (45h tính mốc 40h = 22%).'
   },
   {
     id: 29,
@@ -1742,158 +1742,158 @@ const EXAM_QUESTIONS = [
     isRed: false,
     question: 'Để được cộng gộp tối đa thưởng giờ cao điểm (giảm 2% chiết khấu), shipper cần đáp ứng điều kiện nào?',
     options: [
-      'A. Chỉ cần đăng ký 20 giờ/tuần và chạy 3 ngày cuối tuần.',
-      'B. Đăng ký tối thiểu 30 giờ/tuần, đạt cả khung sáng 7h-9h (≥10h / ≥5 ngày) và khung chiều tối 16h-22h (≥35h / ≥6 ngày).',
-      'C. Chạy bất kỳ khung giờ nào đủ 40 giờ trong tuần sẽ tự động được giảm 2%.'
+      'A. Đăng ký tối thiểu 25 giờ/tuần, đạt sáng 7h-9h (≥8h / ≥4 ngày) và chiều tối 16h-22h (≥30h / ≥5 ngày).',
+      'B. Đăng ký tối thiểu 30 giờ/tuần, đạt sáng 7h-9h (≥10h / ≥5 ngày) và chiều tối 16h-22h (≥35h / ≥6 ngày).',
+      'C. Đăng ký tối thiểu 35 giờ/tuần, đạt sáng 6h-9h (≥10h / ≥5 ngày) và chiều tối 17h-22h (≥30h / ≥6 ngày).'
     ],
     answer: 1,
-    explanation: 'Bắt buộc đăng ký đủ 30h/tuần mới xét thưởng cao điểm: sáng 7h-9h giảm 1%, chiều tối 16h-22h giảm 1%, đạt cả 2 được cộng gộp giảm 2%.'
+    explanation: 'Bắt buộc đăng ký đủ 30h/tuần. Cao điểm sáng 7h-9h (≥10h / ≥5 ngày) giảm 1%; chiều tối 16h-22h (≥35h / ≥6 ngày) giảm 1%; đạt cả 2 cộng gộp giảm 2%.'
   },
   {
     id: 30,
     category: 'Mục 1: Chính sách & Chiết khấu',
     isRed: false,
-    question: 'Theo nguyên tắc không phạt chồng chéo và quy định tỷ lệ đơn Box Chung, khẳng định nào sau đây là ĐÚNG?',
+    question: 'Phát biểu nào sau đây ĐÚNG về nguyên tắc không phạt chồng chéo và thưởng/phạt Box Chung hàng tuần?',
     options: [
-      'A. Ca đã bị xóa giờ vẫn bị cộng dồn thêm vào % phạt thiếu giờ đăng ký tuần.',
-      'B. Tỷ lệ hoàn thành Box Chung dưới 10% bị phạt thêm 5% chiết khấu kể cả shipper thử việc.',
-      'C. Số giờ ca đã bị xóa KHÔNG tính cộng dồn vào phạt thiếu giờ đăng ký tuần; Box Chung <10% phạt 2% (tuần đầu miễn phạt), 20%-29% thưởng 1%, ≥30% thưởng 2%.'
+      'A. Giờ của ca bị xóa vẫn cộng dồn vào % phạt thiếu giờ tuần; Box Chung <10% phạt 2%, từ 20%-29% thưởng 1%, ≥30% thưởng 2%.',
+      'B. Giờ của ca bị xóa KHÔNG cộng dồn vào % phạt thiếu giờ tuần; Box Chung <10% phạt 1%, từ 20%-29% thưởng 2%, ≥30% thưởng 3%.',
+      'C. Giờ của ca bị xóa KHÔNG cộng dồn vào % phạt thiếu giờ tuần; Box Chung <10% phạt 2%, từ 20%-29% thưởng 1%, ≥30% thưởng 2%.'
     ],
     answer: 2,
-    explanation: 'Một lỗi chỉ xử lý 1 lần (không phạt đúp). Box Chung <10% phạt 2% (miễn cho tuần đầu thử việc), đạt 20%-29% thưởng giảm 1%, từ 30% trở lên thưởng giảm 2%.'
+    explanation: 'Một lỗi chỉ xử lý 1 lần (không phạt đúp). Tỷ lệ Box Chung <10% phạt 2% (miễn tuần đầu thử việc); đạt 20%-29% thưởng giảm 1%; ≥30% thưởng giảm 2%.'
   },
   // --- Mục 2: Quy định & Nội quy (+6 câu: 1 Đỏ 34 + 5 Thường 31,32,33,35,36) ---
   {
     id: 31,
     category: 'Mục 2: Quy định & Nội quy',
     isRed: false,
-    question: '4 dụng cụ bắt buộc shipper phải trang bị khi vào ca là gì và nếu thiếu thì bị xử phạt bao nhiêu?',
+    question: '4 dụng cụ bắt buộc phải mang theo khi vào ca là gì và nếu thiếu thì bị xử phạt bao nhiêu?',
     options: [
-      'A. 1 nón bảo hiểm phụ sạch sẽ, 3 dây ràng hàng, áo đi mưa và túi chống nước/giữ nhiệt — thiếu mỗi món phạt 50.000đ/lần.',
-      'B. Chỉ cần có áo mưa và nón bảo hiểm phụ — thiếu bị nhắc nhở không phạt tiền.',
-      'C. Thùng giữ nhiệt cỡ lớn, găng tay, giày bảo hộ và khẩu trang — thiếu phạt 100.000đ/lần.'
+      'A. 1 nón bảo hiểm phụ sạch, 3 dây ràng, áo đi mưa và túi chống nước/giữ nhiệt — thiếu mỗi món phạt 50.000đ/lần.',
+      'B. 1 nón bảo hiểm phụ sạch, 2 dây ràng, áo đi mưa và thùng giao hàng giữ nhiệt — thiếu mỗi món phạt 30.000đ/lần.',
+      'C. 1 nón bảo hiểm phụ sạch, 3 dây ràng, áo đi mưa và sạc dự phòng điện thoại — thiếu mỗi món phạt 100.000đ/lần.'
     ],
     answer: 0,
-    explanation: 'Bắt buộc đủ 4 món: 1 nón bảo hiểm phụ sạch sẽ, 3 dây ràng, áo đi mưa, túi chống nước/giữ nhiệt. Thiếu hoặc quên bị phạt 50.000đ/1 dụng cụ/1 lần.'
+    explanation: 'Bắt buộc đủ 4 món: 1 nón bảo hiểm phụ sạch sẽ, 3 dây ràng hàng hóa, áo đi mưa và túi chống nước/giữ nhiệt. Thiếu hoặc quên phạt 50.000đ/1 dụng cụ/1 lần.'
   },
   {
     id: 32,
     category: 'Mục 2: Quy định & Nội quy',
     isRed: false,
-    question: 'Quy định nào sau đây ĐÚNG về việc mua và mặc áo đồng phục Citiship?',
+    question: 'Quy định nào sau đây ĐÚNG về giá mua áo và việc mặc đồng phục Citiship?',
     options: [
-      'A. Mặc áo lộn trái khi đi đơn vẫn được tính là hợp lệ.',
-      'B. Tuần đầu ưu đãi 200.000đ/áo (từ tuần 2 là 250.000đ/áo); ngày giặt tối đa 30% tổng giờ tuần; cởi áo giữa ca bị xóa giờ ca đó.',
-      'C. Được thoải mái không mặc đồng phục cả tuần nếu trời nắng nóng.'
+      'A. Tuần đầu 150.000đ/áo (từ tuần 2: 200.000đ/áo); ngày giặt tối đa 20% tổng giờ tuần; cởi áo giữa ca bị phạt 50.000đ.',
+      'B. Tuần đầu 200.000đ/áo (từ tuần 2: 250.000đ/áo); ngày giặt tối đa 30% tổng giờ tuần; cởi áo giữa ca bị xóa giờ ca đó.',
+      'C. Tuần đầu 200.000đ/áo (từ tuần 2: 300.000đ/áo); ngày giặt tối đa 40% tổng giờ tuần; mặc lộn trái áo vẫn được tính hợp lệ.'
     ],
     answer: 1,
-    explanation: 'Giá ưu đãi tuần đầu 200.000đ/áo (tuần 2: 250.000đ/áo). Ngày giặt không đồng phục tối đa 30% giờ tuần. Cởi áo giữa ca bị xóa giờ ca đó; lộn trái áo tính là không hợp lệ.'
+    explanation: 'Tuần đầu ưu đãi 200.000đ/áo (từ tuần 2: 250.000đ/áo); ngày giặt tối đa 30% giờ tuần; cởi áo giữa ca bị xóa giờ ca đó và lộn trái áo không hợp lệ.'
   },
   {
     id: 33,
     category: 'Mục 2: Quy định & Nội quy',
     isRed: false,
-    question: 'Mức phạt áp dụng khi mặc quần ngắn đi ca hoặc chở bạn bè/người thân theo cùng (trừ khách đơn xe ôm) là bao nhiêu?',
+    question: 'Mức phạt khi mặc quần ngắn đi ca hoặc chở bạn bè/người thân theo cùng (trừ khách đơn xe ôm) là bao nhiêu?',
     options: [
-      'A. Quần ngắn phạt 20.000đ/lần; chở bạn bè phạt 50.000đ/lần.',
-      'B. Quần ngắn phạt 50.000đ/lần; chở bạn bè/người thân phạt 100.000đ/lần.',
-      'C. Chỉ bị nhắc nhở bằng tin nhắn, không phạt tiền.'
+      'A. Mặc quần ngắn phạt 30.000đ/lần; chở bạn bè hoặc người thân phạt 50.000đ/lần.',
+      'B. Mặc quần ngắn phạt 50.000đ/lần; chở bạn bè hoặc người thân phạt 100.000đ/lần.',
+      'C. Mặc quần ngắn phạt 100.000đ/lần; chở bạn bè hoặc người thân bị xóa toàn bộ giờ ca đó.'
     ],
     answer: 1,
-    explanation: 'Trong ca làm việc bắt buộc mặc quần dài (mặc quần ngắn phạt 50.000đ/lần) và cấm chở bạn bè/người thân (phạt 100.000đ/lần, trừ khách đơn xe ôm).'
+    explanation: 'Mặc quần ngắn trong ca phạt 50.000đ/lần; chở bạn bè hoặc người thân đi cùng trong ca (trừ khách đơn xe ôm) phạt 100.000đ/lần.'
   },
   {
     id: 34,
     category: 'Mục 2: Quy định & Nội quy',
     isRed: true,
-    question: 'Khi đang chạy xe ngoài đường và nhận được yêu cầu Random Check từ Bot, bạn phải xử lý thế nào?',
+    question: 'Khi đang lái xe trên đường mà nhận tin nhắn Random Check từ Bot, bạn phải thực hiện đúng quy trình nào?',
     options: [
-      'A. Vừa lái xe vừa giơ điện thoại chụp selfie gửi liền cho kịp giờ.',
-      'B. Tấp xe vào lề an toàn, chụp selfie (không đeo khẩu trang) + ảnh biển số xe bằng Timestamp kèm /random gửi trong vòng 10 phút.',
-      'C. Chờ giao xong hết đơn trong ca rồi cuối ngày gửi lại một lượt.'
+      'A. Tấp xe vào lề an toàn, chụp selfie (được đeo khẩu trang) + ảnh biển số xe bằng cam thường kèm /random trong 15 phút.',
+      'B. Tấp xe vào lề an toàn, chụp selfie (không đeo khẩu trang) + ảnh biển số xe bằng Timestamp kèm /random trong 10 phút.',
+      'C. Dừng đèn đỏ chụp ngay selfie (không đeo khẩu trang) kèm biển số xe gửi trong 5 phút để không bị Bot xóa giờ ca.'
     ],
     answer: 1,
-    explanation: 'Quy Tắc Đỏ an toàn: Tuyệt đối không vừa lái xe vừa chụp; tấp xe an toàn rồi chụp selfie không khẩu trang + biển số xe bằng Timestamp kèm /random trong 10 phút (quá 10 phút xóa ca hiện tại).'
+    explanation: 'Quy Tắc Đỏ an toàn: Không vừa lái xe vừa chụp. Tấp xe an toàn, chụp selfie không khẩu trang + biển số xe bằng Timestamp kèm /random gửi trong 10 phút (quá hạn xóa ca).'
   },
   {
     id: 35,
     category: 'Mục 2: Quy định & Nội quy',
     isRed: false,
-    question: 'Quy định về ngày KHÔNG duyệt đổi ca/off ca và 4 phường thuộc khu vực nội ô Cần Thơ là gì?',
+    question: 'Quy định về ngày KHÔNG duyệt đổi/off ca và 4 phường thuộc khu vực nội ô Cần Thơ là gì?',
     options: [
-      'A. Không duyệt đổi/off ca vào Thứ 2 và Thứ 3; nội ô gồm mọi quận huyện TP Cần Thơ.',
+      'A. Không duyệt đổi/off ca vào Thứ 2, Thứ 7 & Ngày Lễ; nội ô gồm các phường Ninh Kiều, Cái Khế, Bình Thủy, An Bình.',
       'B. Không duyệt đổi/off ca vào Thứ 7, Chủ Nhật & Ngày Lễ; nội ô gồm các phường Ninh Kiều, Cái Khế, Tân An, An Bình.',
-      'C. Được phép đổi ca sang tuần sau vào bất kỳ ngày nào kể cả Ngày Lễ.'
+      'C. Không duyệt đổi/off ca vào Thứ 6, Thứ 7 & Chủ Nhật; nội ô gồm các phường Ninh Kiều, Hưng Lợi, Tân An, Xuân Khánh.'
     ],
     answer: 1,
-    explanation: 'Chỉ được đổi ca trong tuần hiện tại với đúng số tiếng đã đăng ký; Thứ 7, Chủ Nhật & Ngày Lễ không duyệt đổi/off ca. Nội ô gồm Ninh Kiều, Cái Khế, Tân An, An Bình.'
+    explanation: 'Chỉ được đổi ca trong tuần hiện tại đúng số tiếng đã đăng ký; Thứ 7, Chủ Nhật & Ngày Lễ không duyệt đổi/off ca. Nội ô gồm Ninh Kiều, Cái Khế, Tân An, An Bình.'
   },
   {
     id: 36,
     category: 'Mục 2: Quy định & Nội quy',
     isRed: false,
-    question: 'Trong tuần, nếu shipper liên tục thiếu ảnh bằng chứng Timestamp thì bị xử lý theo bậc thang nào?',
+    question: 'Xử phạt tổng kết tuần và bậc thang cộng dồn khi shipper thiếu ảnh bằng chứng Timestamp được áp dụng thế nào?',
     options: [
-      'A. Mỗi 5% đơn thiếu ảnh phạt thêm 1% nộp tuần (≥20% phạt 4% & xem xét tạm khóa ca); cộng dồn lần 2 khóa Box Chung 1 ngày, lần 3 khóa 1 tuần, tái phạm dừng hợp tác.',
-      'B. Thiếu ảnh dưới 30% đơn tuần sẽ không bị tính phạt.',
-      'C. Chỉ nhắc nhở chung vào cuộc họp cuối tháng.'
+      'A. Mỗi 5% đơn thiếu ảnh phạt 1% nộp tuần (≥20% phạt 4% & xem xét tạm khóa ca); lần 2 khóa Box Chung 1 ngày, lần 3 khóa 1 tuần, tái phạm dừng hợp tác.',
+      'B. Mỗi 10% đơn thiếu ảnh phạt 1% nộp tuần (≥30% phạt 3% & cảnh cáo); lần 2 khóa Box Chung 2 ngày, lần 3 khóa 2 tuần, tái phạm dừng hợp tác.',
+      'C. Mỗi 5% đơn thiếu ảnh phạt 2% nộp tuần (≥15% tạm khóa ca ngay); lần 1 trừ 50.000đ nợ công, lần 2 khóa Box Chung 1 tuần, lần 3 dừng hợp tác.'
     ],
     answer: 0,
-    explanation: 'Mỗi 5% đơn thiếu ảnh phạt thêm 1% chiết khấu tuần (≥20% phạt 4% và xem xét tạm khóa ca). Vi phạm cộng dồn tuần: lần 1 nhắc nhở, lần 2 khóa box chung 1 ngày, lần 3 khóa 1 tuần, tái phạm dừng hợp tác.'
+    explanation: 'Mỗi 5% đơn thiếu ảnh phạt 1% chiết khấu tuần (≥20% phạt 4% & xem xét tạm khóa ca). Bậc thang tuần: lần 1 nhắc nhở, lần 2 khóa box 1 ngày, lần 3 khóa 1 tuần, tái phạm dừng hợp tác.'
   },
   // --- Mục 3: Trung thực & Thái độ (+3 câu: 2 Đỏ 37,38 + 1 Thường 39) ---
   {
     id: 37,
     category: 'Mục 3: Trung thực & Thái độ',
     isRed: true,
-    question: 'Quy định của Citiship về việc chạy song song nhiều ứng dụng giao hàng khác là gì?',
+    question: 'Quy định của Citiship về việc chạy song song các ứng dụng giao hàng khác là gì?',
     options: [
-      'A. Được phép chạy app giao hàng khác khi đang không có ca trên Citiship.',
-      'B. Tuyệt đối không chạy app giao hàng khác dù đang có ca hay không có ca, tính từ lúc mở tài khoản tại Citiship.',
-      'C. Chỉ cấm bật app khác vào giờ cao điểm chiều tối.'
+      'A. Được phép chạy app giao hàng khác trong khung giờ không đăng ký ca trên Citiship miễn không nhận trùng đơn.',
+      'B. Tuyệt đối không chạy app giao hàng khác dù có ca hay đang không có ca, tính từ lúc mở tài khoản tại Citiship.',
+      'C. Chỉ bị cấm chạy app khác trong giờ cao điểm sáng 7h-9h và chiều tối 16h-22h khi hệ thống đang thiếu shipper.'
     ],
     answer: 1,
-    explanation: 'Quy Tắc Đỏ bảo mật & cam kết: Không chạy app giao hàng khác dù có ca hay đang không có ca kể từ khi mở tài khoản tại Citiship; vi phạm bị khóa tài khoản, ngưng hợp tác.'
+    explanation: 'Quy Tắc Đỏ bảo mật thông tin: Không chạy app giao hàng khác dù có ca hay đang không có ca kể từ lúc mở tài khoản tại Citiship; vi phạm khóa tài khoản, ngưng hợp tác.'
   },
   {
     id: 38,
     category: 'Mục 3: Trung thực & Thái độ',
     isRed: true,
-    question: 'Theo nguyên tắc "Không có lần 2" về trung thực tiền bạc, shipper tự ý nâng giá món ăn hoặc đòi thêm phụ phí mưa gió, leo lầu chưa được Tổng đài duyệt sẽ bị xử lý ra sao?',
+    question: 'Theo nguyên tắc "Không có lần 2" về gian lận tiền bạc, hành vi nâng giá món ăn hoặc tự đòi phụ phí ngoài app sẽ bị xử lý ra sao?',
     options: [
-      'A. Nhắc nhở lần đầu và trả lại tiền chênh lệch cho khách.',
-      'B. Phạt 50.000đ nợ công và trừ điểm chuyên cần.',
-      'C. Ngưng hợp tác vĩnh viễn ngay từ lần đầu vi phạm, không xét duyệt lại.'
+      'A. Nhắc nhở cảnh cáo, buộc hoàn trả lại số tiền chênh lệch cho khách và tạm khóa Box Chung trong vòng 1 tuần.',
+      'B. Ghi nợ công bằng gấp 2 lần số tiền chênh lệch đã thu sai và xem xét ngưng hợp tác nếu tái phạm lần thứ hai.',
+      'C. Ngưng hợp tác vĩnh viễn ngay từ lần đầu vi phạm và hoàn toàn không xét duyệt mở lại tài khoản về sau.'
     ],
     answer: 2,
-    explanation: 'Quy Tắc Đỏ: Gian lận tiền bạc (kê giá món, tự đòi phụ phí ngoài app) áp dụng nguyên tắc "Không có lần 2" — ngưng hợp tác vĩnh viễn ngay lần đầu.'
+    explanation: 'Quy Tắc Đỏ: Gian lận tiền bạc (kê giá món, tự đòi phụ phí mưa gió/leo lầu chưa duyệt) áp dụng nguyên tắc "Không có lần 2" — ngưng hợp tác vĩnh viễn.'
   },
   {
     id: 39,
     category: 'Mục 3: Trung thực & Thái độ',
     isRed: false,
-    question: 'Trường hợp shipper tự ý bỏ ca làm việc không lý do và không báo trước với điều hành sẽ bị xử lý như thế nào?',
+    question: 'Shipper tự ý bỏ ca làm việc không lý do và không báo trước với điều hành sẽ bị xử lý theo diện nào?',
     options: [
-      'A. Bị xử lý theo diện Shipper nghỉ ngang, đóng box vĩnh viễn và không hoàn trả tiền ký quỹ.',
-      'B. Bị trừ 1 giờ chạy thực tế của ngày hôm đó.',
-      'C. Không bị xử lý nếu hôm sau đi chạy bù đủ giờ.'
+      'A. Xử lý diện shipper nghỉ ngang, đóng box vĩnh viễn và không hỗ trợ bất kỳ quyền lợi hay hoàn ký quỹ nào về sau.',
+      'B. Xóa giờ ca làm việc đó và cộng thêm 2% phạt thiếu giờ vào bảng chiết khấu tuần gửi chiều Thứ 2 kế tiếp.',
+      'C. Tạm khóa tài khoản trong vòng 3 ngày làm việc và chỉ mở lại sau khi shipper gửi giải trình xin lỗi qua Chat.'
     ],
     answer: 0,
-    explanation: 'Tự ý bỏ ca không báo trước bị xử lý diện nghỉ ngang, đóng box vĩnh viễn và không hoàn trả tiền ký quỹ hay quyền lợi về sau.'
+    explanation: 'Bỏ ca không lý do, không báo trước với điều hành bị xử lý diện nghỉ ngang, đóng box vĩnh viễn và không hoàn trả ký quỹ hay quyền lợi về sau.'
   },
-  // --- Mục 4: Quy trình xử lý đơn (+5 câu: 2 Đỏ 41,42 + 3 Thường 40,43,44) ---
+  // --- Mục 4: Quy trình xử lý đơn (+5 câu: 2 Đỏ 41,42 + 3 Thường 43,44 + 1 chuyển sang Mục 2 là câu 40) ---
   {
     id: 40,
-    category: 'Mục 4: Quy trình xử lý đơn',
+    category: 'Mục 2: Quy định & Nội quy',
     isRed: false,
-    question: 'Khi giao đơn gửi bảo vệ, đơn quà tặng, đơn không thu hộ hoặc có người khác nhận giùm, shipper bắt buộc phải làm gì?',
+    question: 'Khi giao đơn gửi bảo vệ, đơn quà tặng, đơn không thu hộ hoặc có người khác nhận giùm, thao tác bắt buộc là gì?',
     options: [
-      'A. Đặt hàng xuống bàn bảo vệ rồi chụp vội bằng camera thường không cần định vị.',
+      'A. Gửi tin nhắn xác nhận qua Zalo cho người đặt đơn sau đó chụp màn hình lại lưu vào điện thoại.',
       'B. Xin chụp 1 ảnh rõ người nhận hoặc vị trí bàn bảo vệ bằng Timestamp Camera để lưu bằng chứng.',
-      'C. Không cần chụp ảnh nếu đã nhắn tin báo shop.'
+      'C. Gọi lại cho người gửi báo đã đặt hàng tại quầy bảo vệ rồi bấm hoàn tất đơn ngay trên ứng dụng.'
     ],
     answer: 1,
-    explanation: 'Phải xin chụp 1 ảnh rõ người nhận hoặc vị trí bàn bảo vệ bằng Timestamp Camera để làm bằng chứng xác nhận đã giao đúng nơi, đúng người.'
+    explanation: 'Theo Mục 2 (Đơn gửi bảo vệ & Đơn quà tặng): Phải xin chụp 1 ảnh rõ người nhận hoặc vị trí bàn bảo vệ bằng Timestamp Camera để làm bằng chứng đã giao đúng nơi.'
   },
   {
     id: 41,
@@ -1901,51 +1901,51 @@ const EXAM_QUESTIONS = [
     isRed: true,
     question: 'Đối với đơn hàng ghi "Ship báo sau" hoặc khách yêu cầu đổi địa chỉ nhận hàng, shipper phải xử lý thế nào?',
     options: [
-      'A. Tự ước lượng khoảng cách rồi báo giá thu luôn của khách cho nhanh.',
+      'A. Tự tra khoảng cách trên Google Maps rồi báo phí trực tiếp cho khách để rút ngắn thời gian chờ Tổng đài duyệt.',
       'B. Bắt buộc tag Tổng đài duyệt và báo phí; tuyệt đối không tự ý thu (nếu tự thu thấp hơn phí công ty thì shipper tự bù).',
-      'C. Miễn phí phát sinh để giữ lòng khách hàng.'
+      'C. Thu tạm theo mức phí cơ bản trên app rồi nhắn lại Tổng đài đối soát cộng thêm phần chênh lệch vào ngày Thứ 2.'
     ],
     answer: 1,
-    explanation: 'Quy Tắc Đỏ: Đơn "ship báo sau" hoặc đổi địa chỉ bắt buộc phải tag Tổng đài phê duyệt phí ship; shipper tự tính thấp hơn phí công ty phải tự bù chênh lệch.'
+    explanation: 'Quy Tắc Đỏ: Mọi đơn "ship báo sau" hoặc đổi địa chỉ bắt buộc phải tag Tổng đài duyệt phí ship; tự ý thu thấp hơn phí công ty thì shipper tự bù.'
   },
   {
     id: 42,
     category: 'Mục 4: Quy trình xử lý đơn',
     isRed: true,
-    question: 'Khi đi nhận đơn ứng tiền, nếu gặp dấu hiệu SĐT gửi/nhận giống nhau, người giao hối thúc gấp gáp, hẹn ngoài đường/khách sạn hoặc hàng nhẹ bất thường so với tiền ứng, bạn làm gì?',
+    question: 'Khi nhận đơn ứng tiền, nếu gặp dấu hiệu SĐT gửi/nhận giống nhau, hối thúc gấp gáp, hẹn ngoài đường/khách sạn hoặc hàng nhẹ bất thường, bạn làm gì?',
     options: [
-      'A. Vẫn ứng tiền bình thường vì sợ trễ đơn của khách.',
-      'B. Dừng ứng tiền ngay và tag @citiship_cantho để Tổng đài kiểm tra hỗ trợ.',
-      'C. Trả trước 50% tiền ứng để chia sẻ rủi ro.'
+      'A. Vẫn ứng trước nhưng yêu cầu người giao chụp mặt trước căn cước công dân gửi kèm vào ảnh bằng chứng đơn hàng.',
+      'B. Dừng ứng tiền ngay lập tức và tag @citiship_cantho để Tổng đài kiểm tra hỗ trợ, không tự ý ứng tiền.',
+      'C. Mở gói hàng kiểm tra kỹ, nếu không thấy hỏng hóc thì cứ tạm ứng tối đa 50% rồi chờ Tổng đài xác nhận sau.'
     ],
     answer: 1,
-    explanation: 'Quy Tắc Đỏ chống lừa đảo: Gặp bất kỳ dấu hiệu nào trong 8 chiêu lừa đảo ứng tiền hàng phải dừng ngay và tag @citiship_cantho; cố tình tự ứng sẽ tự chịu rủi ro.'
+    explanation: 'Quy Tắc Đỏ (8 dấu hiệu lừa đảo ứng tiền hàng): Gặp bất kỳ dấu hiệu bất thường nào phải dừng ngay và tag @citiship_cantho; cố tình tự ứng sẽ tự chịu rủi ro.'
   },
   {
     id: 43,
     category: 'Mục 4: Quy trình xử lý đơn',
     isRed: false,
-    question: 'Tổng đài chỉ hỗ trợ cho shipper back đơn về hệ thống trong trường hợp nào?',
+    question: 'Tổng đài chỉ hỗ trợ cho shipper back đơn về hệ thống trong trường hợp hợp lệ nào?',
     options: [
-      'A. Khi shipper thấy đơn ngắn quá không muốn đi.',
-      'B. Khi điểm lấy hàng xa hơn 2km hoặc có lý do chính đáng (nếu lỡ di chuyển phải chụp ảnh Timestamp liền gửi Tổng đài).',
-      'C. Bất cứ lúc nào shipper không thích khu vực giao hàng.'
+      'A. Khi khách đặt nhiều món nặng trên 5kg hoặc điểm lấy hàng nằm trong hẻm nhỏ khó quay đầu xe máy.',
+      'B. Khi điểm lấy hàng xa hơn 2km hoặc có lý do chính đáng (lỡ di chuyển phải chụp Timestamp liền gửi Tổng đài).',
+      'C. Khi tiền ship đơn hàng dưới 15.000đ hoặc shipper muốn ưu tiên nhận đơn khác có giá trị cao hơn gần đó.'
     ],
     answer: 1,
-    explanation: 'Hệ thống ưu tiên bán kính 2km; chỉ hỗ trợ back đơn khi xa hơn 2km hoặc có lý do chính đáng (lỡ di chuyển phải chụp Timestamp gửi ngay). Nghiêm cấm lựa đơn, kén đơn.'
+    explanation: 'Hệ thống ưu tiên bán kính 2km; chỉ hỗ trợ back đơn khi xa hơn 2km hoặc có lý do chính đáng (nếu lỡ di chuyển phải chụp ảnh Timestamp liền gửi Tổng đài).'
   },
   {
     id: 44,
     category: 'Mục 4: Quy trình xử lý đơn',
     isRed: false,
-    question: 'Để nhờ Tổng đài báo phí chính xác cho đơn hàng nặng, cồng kềnh hoặc chưa có định vị chuẩn, shipper cần làm gì?',
+    question: 'Để nhờ Tổng đài báo phí chính xác cho đơn hàng nặng, cồng kềnh hoặc chưa có định vị chuẩn, shipper làm gì?',
     options: [
-      'A. Chỉ nhắn tên đường giao hàng, không cần gửi ảnh hay link.',
-      'B. Chụp ảnh hàng để trên xe (hoặc để gang tay vào chụp) kèm ước lượng cân nặng, và gửi link Google Maps (Chia sẻ → Sao chép) cho Tổng đài.',
-      'C. Tự tăng gấp đôi phí ship rồi thu trực tiếp từ khách.'
+      'A. Nhắn tên đường giao hàng kèm số kiện và ước tính thời gian di chuyển để Tổng đài tự tính phụ phí cồng kềnh.',
+      'B. Chụp ảnh hàng trên xe (hoặc để gang tay vào) kèm ước lượng cân nặng, rồi gửi link Google Maps (Chia sẻ → Sao chép).',
+      'C. Gọi thẳng cho người nhận thỏa thuận mức phụ phí hàng nặng trước, nếu khách đồng ý thì mới báo về cho Tổng đài.'
     ],
     answer: 1,
-    explanation: 'Quy trình báo phí: Chụp ảnh hàng kèm ước lượng cân nặng và dùng Google Maps chọn vị trí → Chia sẻ → Sao chép link dán gửi Tổng đài tính phí chuẩn.'
+    explanation: 'Cách báo phí chuẩn: chụp ảnh hàng để trên xe hoặc để gang tay vào chụp kèm ước lượng cân nặng, và lấy link Google Maps (Chia sẻ → Sao chép) gửi Tổng đài.'
   },
   // --- Mục 5: Hướng dẫn thao tác app (+3 câu: 1 Đỏ 46 + 2 Thường 45,47) ---
   {
@@ -1954,12 +1954,12 @@ const EXAM_QUESTIONS = [
     isRed: false,
     question: 'Khi lấy đơn ở tab Box Chung trên app, shipper phải thực hiện theo đúng quy trình nào?',
     options: [
-      'A. Chờ đếm ngược 20 giây để đọc kỹ thông tin đơn rồi kéo thanh trượt sang phải; nếu sau 20s chưa ai nhận thì nhắn Chat nhờ Tổng đài điều phối.',
-      'B. Nhấn liên tục vào màn hình ngay khi đơn vừa xuất hiện không cần chờ đếm ngược.',
-      'C. Chụp màn hình đơn Box Chung gửi vào nhóm để mọi người tự thương lượng.'
+      'A. Chờ đếm ngược 20 giây để đọc kỹ thông tin đơn rồi kéo thanh trượt nhận đơn; nếu sau 20s chưa ai nhận thì nhắn Chat nhờ Tổng đài điều phối.',
+      'B. Chờ đếm ngược 10 giây để xem điểm lấy hàng rồi bấm nút xác nhận nhận đơn; nếu sau 10s chưa ai nhận thì hệ thống tự gán ngẫu nhiên.',
+      'C. Chờ đếm ngược 30 giây để kiểm tra phí ship rồi gọi điện trực tiếp cho shop chốt đơn; nếu shop đồng ý mới quay lại kéo nhận trên app.'
     ],
     answer: 0,
-    explanation: 'Mỗi đơn Box Chung đếm ngược 20 giây để đọc kỹ thông tin rồi kéo thanh trượt nhận đơn; sau 20s chưa ai nhận có thể nhắn Chat xin Tổng đài điều phối.'
+    explanation: 'Đơn Box Chung đếm ngược 20 giây để shipper đọc kỹ thông tin rồi kéo thanh trượt sang phải nhận đơn; sau 20s chưa có ai nhận có thể nhắn Chat nhờ Tổng đài điều phối.'
   },
   {
     id: 46,
@@ -1967,12 +1967,12 @@ const EXAM_QUESTIONS = [
     isRed: true,
     question: 'Sau khi giao hàng thành công và thu tiền xong, 2 thao tác bắt buộc phải làm ngay lập tức là gì?',
     options: [
-      'A. Tắt màn hình chạy về nhà rồi tối mới bấm xong đơn.',
+      'A. Chụp ảnh khách hàng cầm gói hàng gửi vào nhóm Anh Em Shipper rồi chờ đến cuối ca bấm hoàn tất một lần.',
       'B. Bấm xác nhận XONG ĐƠN ngay lập tức (tránh bị coi là treo đơn) và bấm icon bản đồ Báo vị trí hiện tại.',
-      'C. Gọi điện báo lại cho chủ shop rồi chờ hệ thống tự kết thúc đơn.'
+      'C. Gọi điện báo lại cho chủ shop đã thu đủ tiền hàng rồi tự di chuyển tới khu vực trung tâm mới bấm xong đơn.'
     ],
     answer: 1,
-    explanation: 'Quy Tắc Đỏ: Giao xong phải bấm hoàn tất XONG ĐƠN ngay lập tức (tránh ngâm/treo đơn) và bấm Báo vị trí hiện tại để sẵn sàng nhận đơn mới.'
+    explanation: 'Quy Tắc Đỏ: Giao xong phải bấm xác nhận XONG ĐƠN ngay lập tức (tránh ngâm/treo đơn) và bấm ngay nút nổi bản đồ Báo vị trí hiện tại.'
   },
   {
     id: 47,
@@ -1980,12 +1980,12 @@ const EXAM_QUESTIONS = [
     isRed: false,
     question: 'Nếu đang trong ca mà điện thoại gặp sự cố mất sóng 4G/5G hoặc lỗi GPS khách quan thì hệ thống xử lý thế nào?',
     options: [
-      'A. Tự động phạt ngay 50.000đ nợ công mà không cần kiểm tra.',
+      'A. Tự động xóa ngay ca hiện tại khi mất tín hiệu quá 5 phút, sau đó shipper có thể gửi khiếu nại để xin khôi phục lại một nửa số giờ.',
       'B. App cho phép lưu offline & ghi nhận log hệ thống; công ty KHÔNG tự động phạt nếu shipper có bằng chứng xác minh sự cố khách quan.',
-      'C. Tự động khóa vĩnh viễn tài khoản ngay lập tức.'
+      'C. Hệ thống vẫn giữ ca nhưng bắt buộc shipper phải gửi ảnh chụp màn hình lỗi kèm lệnh /random mỗi 10 phút cho tới khi có mạng lại.'
     ],
     answer: 1,
-    explanation: 'Khi mất mạng/lỗi GPS khách quan, app lưu offline và ghi log; công ty không tự động phạt nếu có bằng chứng xác minh lỗi khách quan.'
+    explanation: 'Khi mất mạng hoặc lỗi GPS khách quan, app cho phép lưu offline và ghi log hệ thống; công ty không tự động phạt nếu có bằng chứng xác minh.'
   },
   // --- Mục 6: Tiện ích tài khoản (+2 câu Thường: ID 48,49) ---
   {
@@ -1995,11 +1995,11 @@ const EXAM_QUESTIONS = [
     question: 'Nếu có việc bận cần xin nghỉ (off) trọn cả tuần sau, shipper bắt buộc phải báo trước thời điểm nào?',
     options: [
       'A. Báo trước Thứ 5 tuần hiện tại.',
-      'B. Báo vào tối Chủ Nhật trước giờ đóng đăng ký ca.',
-      'C. Sáng Thứ 2 nhắn tin báo nghỉ là được.'
+      'B. Báo trước 00:00 Thứ 2 tuần sau.',
+      'C. Báo trước trưa Thứ 7 tuần này.'
     ],
     answer: 0,
-    explanation: 'Muốn xin off cả tuần sau bắt buộc phải báo trước Thứ 5 tuần hiện tại; không đăng ký và không chạy có thể bị xem xét dừng hợp tác.'
+    explanation: 'Muốn xin off cả tuần sau bắt buộc báo trước Thứ 5 tuần hiện tại; không đăng ký và không chạy có thể bị xem xét dừng hợp tác.'
   },
   {
     id: 49,
@@ -2007,23 +2007,23 @@ const EXAM_QUESTIONS = [
     isRed: false,
     question: 'Cách phân biệt ĐÚNG giữa "Công nợ" và "Nợ công" trong mục Tài khoản trên app là gì?',
     options: [
-      'A. Hai khái niệm hoàn toàn giống nhau, đều là tiền shipper phải nộp.',
-      'B. "Công nợ" là công ty nợ shipper (đơn không thu ship khách, hoàn Thứ 2); "Nợ công" là shipper nợ công ty (tiền phạt vi phạm/nộp trễ, cấn trừ Thứ 2).',
-      'C. "Công nợ" là tiền ký quỹ ban đầu; "Nợ công" là tiền thưởng giờ cao điểm.'
+      'A. "Công nợ" là tiền shipper nợ công ty (phạt/trễ hạn); "Nợ công" là công ty nợ shipper (đơn không thu ship khách, hoàn Thứ 2).',
+      'B. "Công nợ" là công ty nợ shipper (đơn không thu ship khách, hoàn Thứ 2); "Nợ công" là shipper nợ công ty (phạt/nộp trễ, cấn trừ Thứ 2).',
+      'C. "Công nợ" là số tiền mặt shipper đang mang đi ứng hàng; "Nợ công" là khoản tiền ký quỹ 500.000đ được giữ lại khi mới vào làm.'
     ],
     answer: 1,
-    explanation: 'Công nợ (/congno) là tiền công ty nợ shipper (sẽ được hoàn lại Thứ 2); Nợ công (/nocong) là tiền shipper nợ công ty do phạt hoặc trễ hạn.'
+    explanation: 'Công nợ (/congno) là công ty nợ shipper (hoàn vào Thứ 2); Nợ công (/nocong) là shipper nợ công ty do phạt vi phạm hoặc nộp trễ hạn.'
   },
   // --- Mục 7: Bảng lệnh hệ thống (+3 câu Thường: ID 50,51,52) ---
   {
     id: 50,
     category: 'Mục 7: Bảng lệnh hệ thống',
     isRed: false,
-    question: 'Khi nộp % chiết khấu tuần kèm ảnh biên nhận chuyển khoản vào box trước 22h Thứ 2, cú pháp lệnh chuẩn là gì?',
+    question: 'Khi nộp % chiết khấu tuần kèm ảnh biên nhận chuyển khoản trước 22h Thứ 2, cú pháp lệnh chuẩn là gì?',
     options: [
-      'A. /thanhtoan [mã_tuần] [số_tiền]k (chuyển từ tài khoản chính chủ ghi họ tên shipper).',
-      'B. /nop [số_tiền] (chuyển từ tài khoản nào cũng được không cần ghi tên).',
-      'C. /chietkhau [ngày] [tên]'
+      'A. /thanhtoan [mã_tuần] [số_tiền]k (dùng tài khoản chính chủ ghi họ tên shipper).',
+      'B. /chietkhau [mã_tuần] [số_tiền]k (có thể nhờ người thân chuyển hộ ghi tên shop).',
+      'C. /thanhtoan [số_tiền]k [ngày_nộp] (không bắt buộc gửi kèm ảnh biên nhận chuyển).'
     ],
     answer: 0,
     explanation: 'Cú pháp chuẩn là /thanhtoan [mã_tuần] [số_tiền]k (ví dụ: /thanhtoan 364 250k) kèm ảnh biên nhận từ tài khoản chính chủ ghi họ tên shipper.'
@@ -2032,54 +2032,54 @@ const EXAM_QUESTIONS = [
     id: 51,
     category: 'Mục 7: Bảng lệnh hệ thống',
     isRed: false,
-    question: 'Đơn hàng có mã CT01-120120#0001 với phí ship 20.000đ, shipper gõ lệnh cập nhật phí thế nào cho đúng?',
+    question: 'Đơn hàng có mã CT01-120120#0001 với phí ship 20.000đ, cú pháp cập nhật phí chuẩn là gì?',
     options: [
-      'A. /phi CT01-120120 20000',
-      'B. /phi 1 20 (lấy 4 số cuối sau dấu #, số 0 ở đầu có thể rút gọn).',
-      'C. /gia 0001 20k'
+      'A. /phi 120120 20',
+      'B. /phi 1 20',
+      'C. /phi 0001 20000'
     ],
     answer: 1,
-    explanation: 'Cú pháp cập nhật phí là /phi [mã_đơn] [số_tiền], chỉ lấy 4 số cuối sau dấu # (số 0 ở đầu có thể bỏ), ví dụ: /phi 1 20.'
+    explanation: 'Cú pháp là /phi [mã_đơn] [số_tiền], chỉ lấy 4 số cuối sau dấu # (số 0 ở đầu có thể rút gọn) và đơn vị k ngắn gọn: /phi 1 20.'
   },
   {
     id: 52,
     category: 'Mục 7: Bảng lệnh hệ thống',
     isRed: false,
-    question: 'Lệnh nào shipper dùng để kiểm tra danh sách đơn đang đi hiện tại của mình (không phải lệnh riêng của Tổng đài)?',
+    question: 'Shipper dùng lệnh nào sau đây để kiểm tra danh sách đơn đang đi hiện tại của mình?',
     options: [
       'A. /di',
       'B. /hetca',
       'C. /reset [mã_đơn]'
     ],
     answer: 0,
-    explanation: 'Shipper dùng /di để xem danh sách đơn đang đi. Hai lệnh /hetca và /reset chỉ dành riêng cho Tổng đài.'
+    explanation: 'Shipper dùng /di để kiểm tra danh sách đơn đang đi hiện tại. Hai lệnh /hetca và /reset chỉ dành riêng cho Tổng đài.'
   },
   // --- Mục 8: Hỗ trợ & Giải đáp (+2 câu: 1 Đỏ 54 + 1 Thường 53) ---
   {
     id: 53,
     category: 'Mục 8: Hỗ trợ & Giải đáp',
     isRed: false,
-    question: 'Với đơn giao hàng từ shop, bạn ĐÃ gọi khách xác nhận trước khi rời shop nhưng đến nơi khách không nghe máy (đã báo shop & tag @citiship_cantho vẫn không liên lạc được). Xử lý đúng là gì?',
+    question: 'Với đơn giao hàng từ shop, bạn ĐÃ gọi khách trước khi rời shop nhưng đến nơi không nghe máy (đã báo shop & tag @citiship_cantho vẫn không liên lạc được). Xử lý đúng là gì?',
     options: [
-      'A. Tự bỏ hàng trước cửa nhà khách rồi bấm xong đơn.',
+      'A. Để hàng trước cửa nhà khách, chụp ảnh Timestamp báo hoàn tất và thu phí ship từ người đặt đơn sau.',
       'B. Mang hàng trả về cho shop và VẪN ĐƯỢC thu tiền ship từ shop.',
-      'C. Mang hàng về nhà giữ, tự chịu lỗ tiền ship đơn đó.'
+      'C. Mang hàng trả về cho shop nhưng không được thu tiền ship vì đơn giao không thành công.'
     ],
     answer: 1,
-    explanation: 'Nếu đã gọi xác nhận trước khi rời shop mà đến nơi không liên lạc được, shipper mang hàng hoàn trả về shop và vẫn được thu phí ship từ shop.'
+    explanation: 'Nếu đã gọi xác nhận trước khi rời shop mà đến nơi không liên lạc được (đã báo shop & tag Tổng đài), shipper mang hàng hoàn về shop và vẫn được thu phí ship từ shop.'
   },
   {
     id: 54,
     category: 'Mục 8: Hỗ trợ & Giải đáp',
     isRed: true,
-    question: 'Khi đang đi đơn mà không may gặp tai nạn giao thông hoặc thời tiết nguy hiểm, nguyên tắc bắt buộc của Citiship là gì?',
+    question: 'Khi đang đi đơn mà gặp tai nạn giao thông hoặc thời tiết nguy hiểm, nguyên tắc bắt buộc của Citiship là gì?',
     options: [
-      'A. Cố gắng chạy thật nhanh để giao xong đơn tránh bị phạt trễ.',
-      'B. Tự ý vứt bỏ hàng hóa bên đường rồi tắt máy đi về.',
-      'C. Luôn ưu tiên an toàn bản thân lên hàng đầu, không cố giao hàng và báo Tổng đài hỗ trợ xử lý theo diện bất khả kháng.'
+      'A. Cố gắng hoàn tất nốt đơn đang cầm trên xe để tránh bị ghi nhận hủy đơn hoặc trừ tỷ lệ hoàn thành trong ngày.',
+      'B. Chờ tạnh mưa hoặc tự xử lý xong sự cố tại chỗ rồi mới liên hệ báo Tổng đài vào cuối ca làm việc hiện tại.',
+      'C. Ưu tiên an toàn bản thân lên hàng đầu, không cố giao hàng và báo Tổng đài hỗ trợ xử lý diện bất khả kháng.'
     ],
     answer: 2,
-    explanation: 'Quy Tắc Đỏ an toàn: Tai nạn hoặc thời tiết nguy hiểm phải ưu tiên an toàn bản thân trước tiên, không cố giao hàng; Tổng đài sẽ hỗ trợ xử lý riêng.'
+    explanation: 'Quy Tắc Đỏ an toàn: Khi gặp tai nạn giao thông hoặc thời tiết nguy hiểm, luôn ưu tiên an toàn bản thân, không cố giao hàng và báo Tổng đài xử lý riêng.'
   },
   // --- Mục 9: Văn hóa hợp tác (+6 câu: 3 Đỏ 56,58,59 + 3 Thường 55,57,60) ---
   {
@@ -2088,12 +2088,12 @@ const EXAM_QUESTIONS = [
     isRed: false,
     question: 'Theo mục Văn hóa hợp tác, phần chiết khấu anh em tài xế đóng về công ty dùng để gánh những chi phí nào?',
     options: [
-      'A. Toàn bộ chi phí công ty trả trước mỗi tháng: tổng đài trực từ sáng tới tối, mặt bằng, hệ thống app, nhân sự điều phối/CSKH/đối soát và chi phí quảng cáo, marketing tìm khách.',
-      'B. Chỉ dùng để in ấn đồng phục hàng năm cho tài xế.',
-      'C. Không phục vụ chi phí vận hành nào mà chỉ là tiền thu không của công ty.'
+      'A. Tổng đài trực cả ngày, mặt bằng, app, nhân sự điều phối/CSKH/đối soát và chi phí quảng cáo, marketing tìm khách.',
+      'B. Chi phí bảo dưỡng xe định kỳ, tiền xăng hỗ trợ khung giờ cao điểm và chi phí cấp phát áo mưa, nón bảo hiểm phụ.',
+      'C. Chi phí khen thưởng các giải thi đua tuần, quỹ hoàn trả ký quỹ và toàn bộ tiền bồi hoàn cho các đơn bị khách bom.'
     ],
     answer: 0,
-    explanation: 'Chiết khấu là khoản cùng gánh các chi phí công ty phải trả trước mỗi tháng để mang đơn về cho tài xế — đặc biệt là chi phí quảng cáo/marketing tìm khách.'
+    explanation: 'Công ty phải trả trước mỗi tháng chi phí tổng đài, mặt bằng, app, nhân sự điều phối/CSKH/đối soát và nhất là quảng cáo, marketing để có đơn cho anh em.'
   },
   {
     id: 56,
@@ -2101,25 +2101,25 @@ const EXAM_QUESTIONS = [
     isRed: true,
     question: 'Vì sao hành vi nhận đơn công ty một lần rồi xin số khách, hẹn lần sau gọi chạy riêng lại bị nghiêm cấm tuyệt đối?',
     options: [
-      'A. Vì chỉ làm giảm chút ít doanh thu quảng cáo trong ngày.',
-      'B. Vì thực chất là lấy khách công ty bỏ tiền tìm về làm của riêng — là gian lận, phá "chén cơm" chung khiến đơn hệ thống giảm, gây thiệt cho toàn bộ anh em chạy đàng hoàng.',
-      'C. Chỉ cấm với shipper thử việc, shipper cũ được phép tự giữ khách.'
+      'A. Vì việc thỏa thuận ngoài làm hệ thống khó thống kê lại tổng số đơn hoàn thành để xét mức thưởng giờ cao điểm cuối tuần.',
+      'B. Vì là lấy khách công ty bỏ tiền tìm về làm của riêng — gian lận, phá "chén cơm" chung khiến toàn bộ anh em đàng hoàng bị thiệt.',
+      'C. Vì chỉ khách đặt trên 5 đơn mỗi tuần mới bắt buộc qua hệ thống, còn khách quen đặt lẻ vẫn nên báo Tổng đài trước.'
     ],
     answer: 1,
-    explanation: 'Quy Tắc Đỏ Văn hóa hợp tác: Xin số khách để chạy riêng là gian lận, lấy tài sản công ty bỏ tiền quảng cáo tìm về làm của riêng và phá "chén cơm" chung của cả tập thể.'
+    explanation: 'Quy Tắc Đỏ Văn hóa hợp tác: Kéo khách công ty bỏ tiền quảng cáo tìm về làm của riêng là gian lận, làm hụt đơn hệ thống và thiệt cho cả tập thể.'
   },
   {
     id: 57,
     category: 'Mục 9: Văn hóa hợp tác',
     isRed: false,
-    question: 'Khi tự ý đi đơn riêng ngoài hệ thống, tài xế phải tự gánh những rủi ro thực tế nào?',
+    question: 'Khi tự ý đi đơn riêng ngoài hệ thống, tài xế phải tự gánh những rủi ro nào?',
     options: [
-      'A. Không có rủi ro gì vì thu trọn 100% tiền ship.',
-      'B. Bị bom hàng/thiếu tiền phải tự chịu (không có tổng đài & lịch sử đơn); nguy cơ kẻ gian giả làm khách lừa ứng tiền rồi biến mất; xảy ra va chạm/mất hàng công ty không có căn cứ bảo vệ.',
-      'C. Vẫn được công ty bảo hiểm và đứng ra bồi hoàn đầy đủ nếu gặp khách bom hàng.'
+      'A. Bị phạt cộng thêm 2% chiết khấu tuần, khóa nhận đơn Box Chung 1 ngày nhưng vẫn được hỗ trợ nếu gặp khách bom hàng.',
+      'B. Bom hàng/thiếu tiền tự chịu; nguy cơ kẻ gian giả làm khách lừa ứng tiền; va chạm/mất hàng công ty không có căn cứ bảo vệ.',
+      'C. Không được tính giờ vào bảng ca tuần và bị trừ thưởng Box Chung, song công ty vẫn đứng ra đối soát nếu khách chuyển thiếu.'
     ],
     answer: 1,
-    explanation: 'Đơn ngoài hệ thống không có lịch sử, không có tổng đài xác nhận nên mọi rủi ro bom hàng, chuyển thiếu, lừa đảo giả khách hay tranh chấp/va chạm tài xế đều phải tự chịu 100%.'
+    explanation: 'Đơn ngoài hệ thống không có tổng đài, không có lịch sử đơn nên bom hàng, chuyển thiếu, kẻ gian giả khách lừa ứng tiền hay va chạm/mất hàng tài xế đều tự chịu.'
   },
   {
     id: 58,
@@ -2127,37 +2127,37 @@ const EXAM_QUESTIONS = [
     isRed: true,
     question: 'Khi có bất bình hoặc bức xúc về công việc, cách ứng xử ĐÚNG theo Văn hóa hợp tác Citiship là gì?',
     options: [
-      'A. Lập nhóm riêng rủ anh em nói xấu, xúc phạm công ty để gây áp lực.',
-      'B. Nói thẳng với quản lý để công ty lắng nghe và giải quyết; tuyệt đối không lập nhóm riêng nói xấu, kích động anh em làm sai.',
-      'C. Im lặng rồi âm thầm kéo khách ra chạy riêng để bù lại.'
+      'A. Trao đổi trong một nhóm riêng với các tài xế khác trước để thống nhất quan điểm rồi mới gửi thông báo chung cho công ty.',
+      'B. Nói thẳng với quản lý để công ty lắng nghe và giải quyết; không lập nhóm riêng nói xấu, xúc phạm, kích động làm sai.',
+      'C. Tạm ngưng bật app vài ngày không báo trước để công ty tự nhận thấy vấn đề rồi liên hệ trao đổi lại sau.'
     ],
     answer: 1,
-    explanation: 'Quy Tắc Đỏ Văn hóa hợp tác: Có bất bình hãy góp ý thẳng thắn với quản lý; công ty không chấp nhận hành vi lập nhóm riêng để nói xấu, xúc phạm hay kích động anh em làm sai.'
+    explanation: 'Quy Tắc Đỏ Văn hóa hợp tác: Có bất bình hãy nói thẳng với quản lý; công ty không chấp nhận hành vi lập nhóm riêng nói xấu, xúc phạm hay kích động anh em làm sai.'
   },
   {
     id: 59,
     category: 'Mục 9: Văn hóa hợp tác',
     isRed: true,
-    question: 'Hành vi "kẹp" thêm đơn riêng khi đang chạy ca cho công ty hoặc tự ý back đơn, lựa đơn không có lý do chính đáng được đánh giá thế nào?',
+    question: 'Hành vi "kẹp" thêm đơn riêng khi đang chạy cho công ty hoặc tự ý back đơn, lựa đơn không có lý do chính đáng được xử lý thế nào?',
     options: [
-      'A. Hoàn toàn hợp lệ nếu tài xế vẫn giao kịp giờ.',
-      'B. Được khuyến khích để tài xế tăng thêm thu nhập ngoài giờ.',
-      'C. Vi phạm nguyên tắc cốt lõi của Văn hóa hợp tác (mọi đơn phải đi qua hệ thống, không kẹp đơn riêng, không tự ý back/lựa đơn) và sẽ bị xử lý kỷ luật nghiêm.'
+      'A. Được châm chước nếu tài xế vẫn đảm bảo giao kịp thời gian đơn công ty và có chụp ảnh bằng chứng Timestamp đầy đủ.',
+      'B. Chỉ nhắc nhở bằng tin nhắn nội bộ trong lần đầu tiên nếu đơn riêng có quãng đường giao cùng hướng với đơn của hệ thống.',
+      'C. Vi phạm 4 nguyên tắc cốt lõi của Văn hóa hợp tác và bị xử lý từ khóa tài khoản có thời hạn đến đóng tài khoản vĩnh viễn.'
     ],
     answer: 2,
-    explanation: 'Quy Tắc Đỏ: Mọi đơn hàng phải đi qua hệ thống — cấm nhận đơn ngoài, cấm kẹp đơn riêng khi đang chạy cho công ty và cấm tự ý back/lựa đơn không có lý do chính đáng.'
+    explanation: 'Quy Tắc Đỏ: Mọi đơn phải đi qua hệ thống — cấm nhận đơn ngoài, cấm kẹp đơn riêng khi đang chạy cho công ty và cấm tự ý back/lựa đơn không lý do chính đáng.'
   },
   {
     id: 60,
     category: 'Mục 9: Văn hóa hợp tác',
     isRed: false,
-    question: 'Theo thông điệp của Ban quản lý CITISHIP, các vi phạm như chạy đơn riêng, kê giá, ăn chênh lệch tiền hàng, tự ý từ chối đơn hay lập nhóm kích động sẽ bị xử lý ra sao?',
+    question: 'Theo thông điệp của Ban quản lý CITISHIP, các vi phạm về Văn hóa hợp tác (đơn riêng, kê giá, ăn chênh lệch, lập nhóm kích động) chịu chế tài gì?',
     options: [
       'A. Từ khóa tài khoản có thời hạn đến đóng tài khoản vĩnh viễn tùy mức độ, kèm bồi hoàn nếu gây thiệt hại.',
-      'B. Chỉ trừ nhẹ 10.000đ mỗi lần vi phạm.',
-      'C. Miễn xử lý nếu viết bản kiểm điểm xin lỗi.'
+      'B. Chỉ khóa nhận đơn Box Chung trong vòng 1 tuần đầu và ghi thêm 2% phạt vào bảng chiết khấu chiều Thứ 2.',
+      'C. Trừ toàn bộ tiền thưởng giờ cao điểm của tuần đó và yêu cầu viết bản cam kết không tái phạm gửi Tổng đài.'
     ],
     answer: 0,
-    explanation: 'Tùy mức độ vi phạm sẽ xử lý từ khóa tài khoản có thời hạn đến đóng tài khoản vĩnh viễn, kèm trách nhiệm bồi hoàn nếu gây thiệt hại cho khách hàng hoặc công ty.'
+    explanation: 'Mọi vi phạm sẽ bị xử lý từ khóa tài khoản có thời hạn đến đóng tài khoản vĩnh viễn tùy mức độ, kèm bồi hoàn nếu gây thiệt hại.'
   }
 ];
