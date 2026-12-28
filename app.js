@@ -83,6 +83,55 @@ const PAGE_COL_MAP = {
 
 const TOTAL_PAGES = Object.keys(PAGE_COL_MAP).length;
 
+const EXAM_HISTORY_KEY = 'citiship_last_exam_ids';
+const EXAM_SIZE = (typeof EXAM_CONFIG !== 'undefined' && EXAM_CONFIG.totalPerSession) ? EXAM_CONFIG.totalPerSession : 25;
+const EXAM_RED_COUNT = (typeof EXAM_CONFIG !== 'undefined' && EXAM_CONFIG.redPerSession) ? EXAM_CONFIG.redPerSession : 8;
+const EXAM_PASS_RATIO = (typeof EXAM_CONFIG !== 'undefined' && EXAM_CONFIG.passRatio) ? EXAM_CONFIG.passRatio : 0.85;
+
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function getLastExamIds() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(EXAM_HISTORY_KEY));
+    return Array.isArray(raw) ? raw : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveLastExamIds(ids) {
+  try {
+    localStorage.setItem(EXAM_HISTORY_KEY, JSON.stringify(ids));
+  } catch (e) {}
+}
+
+function getExamPassedFlag(item) {
+  if (!item) return false;
+  if (item.exam_status === 'passed') return true;
+  if (item.exam_status === 'failed') return false;
+  const total = getExamTotalForItem(item);
+  return typeof item.exam_score === 'number' && item.exam_score >= Math.ceil(total * EXAM_PASS_RATIO);
+}
+
+function getExamTotalForItem(item) {
+  if (item && typeof item.exam_total === 'number' && item.exam_total > 0) return item.exam_total;
+  if (item && typeof item.status === 'string') {
+    const m = item.status.match(/(\d+)\s*\/\s*(\d+)/);
+    if (m) {
+      const denom = parseInt(m[2], 10);
+      if (denom > 0) return denom;
+    }
+  }
+  return EXAM_SIZE;
+}
+
 function countConfirmedPages(map) {
   if (!map || typeof map !== 'object') return 0;
   return Object.keys(PAGE_COL_MAP).filter(pId => Boolean(map[pId])).length;
@@ -326,7 +375,7 @@ async function confirmPage(pageId) {
   }
 
   if (user.role === 'shipper_moi' && count === TOTAL_PAGES) {
-    alert(`🎉 Chúc mừng bạn đã hoàn thành training ${TOTAL_PAGES}/${TOTAL_PAGES} mục nội quy!\nHệ thống sẽ mở khóa và chuyển bạn đến Làm bài test kiến thức (${EXAM_QUESTIONS.length} câu).`);
+    alert(`🎉 Chúc mừng bạn đã hoàn thành training ${TOTAL_PAGES}/${TOTAL_PAGES} mục nội quy!\nHệ thống sẽ mở khóa và chuyển bạn đến Làm bài test kiến thức (${EXAM_SIZE} câu ngẫu nhiên).`);
     location.hash = '#/exam';
   } else {
     alert('Đã ghi nhận bạn hiểu rõ quy định này! Cảm ơn bạn.');
@@ -501,7 +550,7 @@ function renderAdminStats(list) {
   const total = list.length;
   const completed = list.filter(item => countItemConfirmed(item) === TOTAL_PAGES).length;
   const shipperMoiCount = list.filter(item => item.role === 'shipper_moi').length;
-  const examPassedCount = list.filter(item => item.exam_status === 'passed' || (item.exam_score >= 19)).length;
+  const examPassedCount = list.filter(item => getExamPassedFlag(item)).length;
 
   statsContainer.innerHTML = `
     <div class="admin-stats-grid">
@@ -603,10 +652,11 @@ function renderAdminTable(list) {
     let examBadge = '';
     if (isMoi) {
       if (item.exam_score !== undefined && item.exam_score !== null) {
-        const isPass = item.exam_status === 'passed' || item.exam_score >= 19;
+        const isPass = getExamPassedFlag(item);
+        const totalQ = getExamTotalForItem(item);
         examBadge = isPass 
-          ? `<span class="badge-exam-pass" title="Đạt chuẩn (≥19/22)">ĐẬU (${item.exam_score}/22)</span>`
-          : `<span class="badge-exam-fail" title="Chưa đạt chuẩn (<19/22)">RỚT (${item.exam_score}/22)</span>`;
+          ? `<span class="badge-exam-pass" title="Đạt chuẩn (≥85% &amp; 100% Quy Tắc Đỏ)">ĐẬU (${item.exam_score}/${totalQ})</span>`
+          : `<span class="badge-exam-fail" title="Chưa đạt chuẩn (≥85% &amp; 100% Quy Tắc Đỏ)">RỚT (${item.exam_score}/${totalQ})</span>`;
       } else {
         examBadge = `<span class="badge-exam-none">Chưa test</span>`;
       }
@@ -682,7 +732,7 @@ function filterAdminTable() {
     const matchQ = (item.name && item.name.toLowerCase().includes(q)) || (item.phone && item.phone.includes(q));
     const isCompleted = countItemConfirmed(item) === TOTAL_PAGES;
     const isMoi = item.role === 'shipper_moi';
-    const isPassed = item.exam_status === 'passed' || item.exam_score >= 19;
+    const isPassed = getExamPassedFlag(item);
 
     let matchStatus = true;
     if (statusFilter === 'done') matchStatus = isCompleted;
@@ -712,7 +762,8 @@ function exportToCSV() {
     let examTxt = 'Miễn test';
     if (item.role === 'shipper_moi') {
       if (item.exam_score !== undefined && item.exam_score !== null) {
-        examTxt = `${item.exam_score}/22 (${item.exam_status === 'passed' || item.exam_score >= 19 ? 'ĐẬU' : 'RỚT'})`;
+        const totalQ = getExamTotalForItem(item);
+        examTxt = `${item.exam_score}/${totalQ} (${getExamPassedFlag(item) ? 'ĐẬU' : 'RỚT'})`;
       } else {
         examTxt = 'Chưa test';
       }
@@ -799,8 +850,9 @@ function renderHome() {
   let progressBanner = '';
   if (isShip) {
     if (user.role === 'shipper_moi') {
-      const hasPassed = user.exam_status === 'passed' || (user.exam_score >= 19);
+      const hasPassed = getExamPassedFlag(user);
       const hasTaken = user.exam_score !== undefined && user.exam_score !== null;
+      const userExamTotal = getExamTotalForItem(user);
 
       let examActionCard = '';
       if (confirmedCount < TOTAL_PAGES) {
@@ -809,7 +861,7 @@ function renderHome() {
             <div class="nsc-icon">🔒</div>
             <div class="nsc-content">
               <h4>Lộ trình training shipper mới</h4>
-              <p>Bạn cần training <b>${TOTAL_PAGES}/${TOTAL_PAGES} mục</b> để làm bài test kiến thức (26 câu).</p>
+              <p>Bạn cần training <b>${TOTAL_PAGES}/${TOTAL_PAGES} mục</b> để làm bài test kiến thức (${EXAM_SIZE} câu ngẫu nhiên).</p>
               <div class="nsc-badge">Đã hoàn thành: <b>${confirmedCount} / ${TOTAL_PAGES} mục</b></div>
             </div>
           </div>
@@ -820,7 +872,7 @@ function renderHome() {
             <div class="nsc-icon">🏆</div>
             <div class="nsc-content">
               <h4>Chúc mừng! Bạn đã ĐẠT bài test Citiship!</h4>
-              <p>Điểm số bài test: <b>${user.exam_score} / câu (Đạt chuẩn ≥ 85% & Đúng 100% câu Đỏ)</b>. Dữ liệu đã được lưu trên hệ thống để cấp phép vào ca hoạt động.</p>
+              <p>Điểm số bài test: <b>${user.exam_score}/${userExamTotal} câu (Đạt chuẩn ≥ 85% &amp; Đúng 100% câu Đỏ)</b>. Dữ liệu đã được lưu trên hệ thống để cấp phép vào ca hoạt động.</p>
               <div class="nsc-actions">
                 <a href="#/exam-result" class="btn-exam-outline">📄 Xem lại kết quả test</a>
                 <a href="javascript:void(0)" onclick="retakeExam()" class="btn-exam-outline">🔄 Làm lại bài test</a>
@@ -835,9 +887,9 @@ function renderHome() {
             <div class="nsc-icon">🎉</div>
             <div class="nsc-content">
               <h4>Đã hoàn thành training ${TOTAL_PAGES}/${TOTAL_PAGES} mục!</h4>
-              <p>Vui lòng hoàn thành <b>Bài test kiến thức (26 câu)</b> để kiểm tra mức độ hiểu quy trình.</p>
-              ${hasTaken ? `<p class="exam-prev-score">Điểm lần trước: <span class="score-fail">${user.exam_score} /  câu (Chưa đạt)</span>. Yêu cầu: Đúng ≥ 85% & 100% Quy Tắc Đỏ.</p>` : ''}
-              <a href="#/exam" class="btn-start-exam">✍️ BẮT ĐẦU LÀM BÀI TEST NGAY (26 CÂU) →</a>
+              <p>Vui lòng hoàn thành <b>Bài test kiến thức (${EXAM_SIZE} câu ngẫu nhiên từ ngân hàng ${EXAM_QUESTIONS.length} câu)</b> để kiểm tra mức độ hiểu quy trình.</p>
+              ${hasTaken ? `<p class="exam-prev-score">Điểm lần trước: <span class="score-fail">${user.exam_score}/${userExamTotal} câu (Chưa đạt)</span>. Yêu cầu: Đúng ≥ 85% &amp; 100% Quy Tắc Đỏ.</p>` : ''}
+              <a href="#/exam" class="btn-start-exam">✍️ BẮT ĐẦU LÀM BÀI TEST NGAY (${EXAM_SIZE} CÂU) →</a>
             </div>
           </div>
         `;
@@ -905,23 +957,79 @@ let currentExamAnswers = {};
 // Khởi tạo phiên thi xáo trộn ngẫu nhiên câu hỏi và vị trí A, B, C
 let currentExamSession = null;
 
+function buildRandomizedExam(pool, size, redTarget, lastIds) {
+  const seenSet = new Set(lastIds || []);
+  const targetSize = Math.min(size, pool.length);
+  const targetRed = Math.min(redTarget, pool.filter(q => q.isRed).length, targetSize);
+  const targetNormal = targetSize - targetRed;
+
+  const orderFreshFirst = (list) => [
+    ...shuffleArray(list.filter(q => !seenSet.has(q.id))),
+    ...shuffleArray(list.filter(q => seenSet.has(q.id)))
+  ];
+
+  const selected = [];
+  const selectedIds = new Set();
+  let redCount = 0;
+  let normalCount = 0;
+
+  const addQuestion = (q) => {
+    if (!q || selectedIds.has(q.id)) return false;
+    if (q.isRed && redCount >= targetRed) return false;
+    if (!q.isRed && normalCount >= targetNormal) return false;
+    selected.push(q);
+    selectedIds.add(q.id);
+    if (q.isRed) redCount++;
+    else normalCount++;
+    return true;
+  };
+
+  // 1. Bảo đảm mỗi mục (category) đều có ít nhất 1 câu (ưu tiên câu chưa gặp ở lần trước)
+  const categories = shuffleArray([...new Set(pool.map(q => q.category))]);
+  for (const cat of categories) {
+    const catNormal = orderFreshFirst(pool.filter(q => q.category === cat && !q.isRed));
+    const catRed = orderFreshFirst(pool.filter(q => q.category === cat && q.isRed));
+    const candidate = (normalCount < targetNormal && catNormal.length > 0)
+      ? catNormal[0]
+      : (redCount < targetRed && catRed.length > 0)
+        ? catRed[0]
+        : (catNormal[0] || catRed[0]);
+    if (candidate) addQuestion(candidate);
+  }
+
+  // 2. Bổ sung đủ số câu Quy Tắc Đỏ (ưu tiên câu chưa gặp)
+  for (const q of orderFreshFirst(pool.filter(item => item.isRed))) {
+    if (redCount >= targetRed) break;
+    addQuestion(q);
+  }
+
+  // 3. Bổ sung đủ số câu quy trình thường (ưu tiên câu chưa gặp)
+  for (const q of orderFreshFirst(pool.filter(item => !item.isRed))) {
+    if (normalCount >= targetNormal) break;
+    addQuestion(q);
+  }
+
+  // 4. Trộn thứ tự câu hỏi và xáo trộn vị trí đáp án A, B, C bằng Fisher-Yates
+  return shuffleArray(selected).map(q => {
+    const correctClean = q.options[q.answer].replace(/^[A-C]\.\s*/, '');
+    const cleanOpts = q.options.map(o => o.replace(/^[A-C]\.\s*/, ''));
+    const shuffledClean = shuffleArray(cleanOpts);
+    const newAnswerIdx = shuffledClean.indexOf(correctClean);
+    const finalOptions = shuffledClean.map((opt, i) => String.fromCharCode(65 + i) + '. ' + opt);
+
+    return {
+      ...q,
+      options: finalOptions,
+      answer: newAnswerIdx
+    };
+  });
+}
+
 function getExamSession() {
   if (!currentExamSession) {
-    currentExamSession = EXAM_QUESTIONS.map(q => {
-      const correctText = q.options[q.answer];
-      const cleanOpts = q.options.map(o => o.replace(/^[A-C]\.\s*/, ''));
-      const correctClean = correctText.replace(/^[A-C]\.\s*/, '');
-      
-      const shuffledClean = [...cleanOpts].sort(() => Math.random() - 0.5);
-      const newAnswerIdx = shuffledClean.indexOf(correctClean);
-      const finalOptions = shuffledClean.map((opt, i) => String.fromCharCode(65 + i) + '. ' + opt);
-      
-      return {
-        ...q,
-        options: finalOptions,
-        answer: newAnswerIdx
-      };
-    }).sort(() => Math.random() - 0.5);
+    const lastIds = getLastExamIds();
+    currentExamSession = buildRandomizedExam(EXAM_QUESTIONS, EXAM_SIZE, EXAM_RED_COUNT, lastIds);
+    saveLastExamIds(currentExamSession.map(q => q.id));
   }
   return currentExamSession;
 }
@@ -946,7 +1054,7 @@ function renderExam() {
       <div class="exam-blocked-box">
         <div class="eb-icon">⛔</div>
         <h2>Chưa thể vào làm bài test</h2>
-        <p>Bạn cần hoàn thành training và bấm xác nhận đủ <b>${TOTAL_PAGES}/${TOTAL_PAGES} mục nội quy</b> trước khi làm bài test ${EXAM_QUESTIONS.length} câu.</p>
+        <p>Bạn cần hoàn thành training và bấm xác nhận đủ <b>${TOTAL_PAGES}/${TOTAL_PAGES} mục nội quy</b> trước khi làm bài test ${EXAM_SIZE} câu ngẫu nhiên.</p>
         <div class="eb-progress">
           <span>Tiến độ training hiện tại:</span>
           <b>${confirmedCount} / ${TOTAL_PAGES} mục đã hoàn thành</b>
@@ -1008,7 +1116,7 @@ function renderExam() {
 
       <div class="exam-intro-card">
         <h2>📝 BÀI TEST KIẾN THỨC SHIPPER MỚI (${totalCount} CÂU)</h2>
-        <p>Đề gồm <b>${totalCount} câu hỏi tình huống thực tế</b> bám sát ${TOTAL_PAGES} mục nội quy &amp; văn hóa hoạt động của Citiship.</p>
+        <p>Đề gồm <b>${totalCount} câu hỏi ngẫu nhiên</b> (bốc từ ngân hàng ${EXAM_QUESTIONS.length} câu bám sát ${TOTAL_PAGES} mục, gồm <b>${EXAM_RED_COUNT} câu Quy Tắc Đỏ 🔴</b>). Mỗi lần làm lại sẽ ra một bộ câu khác nhau.</p>
         <div class="exam-rules-note">
           <div class="ern-item">🚫 <b>Chế độ làm bài:</b> Không rời khỏi trang này trong lúc làm bài.</div>
           <div class="ern-item">🎯 <b>Tiêu chuẩn ĐẠT:</b> Đạt từ <b>85%</b> trở lên VÀ <b>ĐÚNG 100% các câu Quy Tắc Đỏ cốt lõi 🔴</b>.</div>
@@ -1041,7 +1149,7 @@ function handleExamSelect(qId, oIdx) {
   const answeredCount = Object.keys(currentExamAnswers).length;
   const counterEl = document.getElementById('exam-counter-txt');
   if (counterEl) {
-    const totalQ = currentExamSession ? currentExamSession.length : 26;
+    const totalQ = currentExamSession ? currentExamSession.length : EXAM_SIZE;
     counterEl.innerText = `${answeredCount} / ${totalQ} câu`;
   }
 
@@ -1105,7 +1213,7 @@ async function handleExamSubmit(e) {
 
   // Tiêu chuẩn đậu: Đạt >= 85% tổng số câu VÀ không làm sai bất kỳ câu Quy Tắc Đỏ nào (100% câu Đỏ)
   const passScoreRatio = correctCount / totalQuestions;
-  const isPassed = (passScoreRatio >= 0.85) && (failedRedCount === 0);
+  const isPassed = (passScoreRatio >= EXAM_PASS_RATIO) && (failedRedCount === 0);
 
   const user = getUser();
   user.exam_score = correctCount;

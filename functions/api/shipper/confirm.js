@@ -61,7 +61,7 @@ export async function onRequestPost({ request, env }) {
     if (count === TOTAL_PAGES) {
       if (effectiveRole === 'shipper_moi') {
         if (existing?.exam_status === 'passed') {
-          statusText = existing.status || `ĐẬU TEST (${existing.exam_score ?? 0}/26)`;
+          statusText = existing.status || `ĐẬU TEST (${existing.exam_score ?? 0}/25)`;
         } else {
           statusText = `Đã training ${TOTAL_PAGES}/${TOTAL_PAGES} (Chờ test)`;
         }

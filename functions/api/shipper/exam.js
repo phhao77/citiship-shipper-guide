@@ -21,7 +21,7 @@ export async function onRequestPost({ request, env }) {
   const examStatus = String(body?.exam_status || '').trim();
   const examScore = Number(body?.exam_score);
   const totalQuestions =
-    body?.total_questions === undefined ? 26 : Number(body?.total_questions);
+    body?.total_questions === undefined ? 25 : Number(body?.total_questions);
   const failedRedCount =
     body?.failed_red_count === undefined ? 0 : Number(body?.failed_red_count);
 
@@ -40,7 +40,7 @@ export async function onRequestPost({ request, env }) {
   if (!Number.isInteger(examScore) || examScore < 0 || examScore > 50) {
     return jsonResponse({ ok: false, error: 'Điểm bài test không hợp lệ.' }, 400);
   }
-  if (!Number.isInteger(totalQuestions) || totalQuestions < 1 || totalQuestions > 50) {
+  if (!Number.isInteger(totalQuestions) || totalQuestions < 1 || totalQuestions > 100) {
     return jsonResponse({ ok: false, error: 'Tổng số câu hỏi không hợp lệ.' }, 400);
   }
   if (!Number.isInteger(failedRedCount) || failedRedCount < 0 || failedRedCount > totalQuestions) {
